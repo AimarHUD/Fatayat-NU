@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <rect x="8" y="8" width="224" height="224" rx="24" fill="#087F46" stroke="#d5b45b" stroke-width="8"/>
+  <circle cx="120" cy="92" r="52" fill="#fff"/>
+  <path d="M120 55l10 23 25 2-19 16 6 24-22-13-22 13 6-24-19-16 25-2z" fill="#087f46"/>
+  <text x="120" y="168" text-anchor="middle" fill="#fff" font-family="Arial" font-size="34" font-weight="700">FATAYAT NU</text>
+  <text x="120" y="194" text-anchor="middle" fill="#d5b45b" font-family="Arial" font-size="16" font-weight="700">TANGERANG</text>
+</svg>

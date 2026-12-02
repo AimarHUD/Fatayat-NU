@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7f5eb"/><stop offset="1" stop-color="#c6e7d2"/></linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20a464"/><stop offset="1" stop-color="#075c35"/></linearGradient>
+  </defs>
+  <rect width="640" height="260" rx="24" fill="url(#bg)"/>
+  <circle cx="530" cy="55" r="105" fill="#fff" opacity=".4"/>
+  <path d="M320 209V91m0 65q-42-9-56-48 40-5 56 24m0-14q34-38 69-28-10 38-69 49" fill="none" stroke="#075c35" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M320 88c-17-35-2-58 17-64 8 23 3 44-17 64" fill="url(#leaf)"/>
+  <path d="M262 209h116" stroke="#d5b45b" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#fff" stroke="#d5b45b" stroke-width="3"><circle cx="183" cy="110" r="21"/><circle cx="457" cy="110" r="21"/></g>
+  <path d="M141 198q4-56 42-56t42 56zM415 198q4-56 42-56t42 56z" fill="#20a464"/>
+  <circle cx="319" cy="45" r="6" fill="#d5b45b"/><circle cx="350" cy="70" r="5" fill="#d5b45b"/><circle cx="287" cy="68" r="5" fill="#d5b45b"/>
+  <text x="320" y="239" text-anchor="middle" fill="#075c35" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">ILUSTRASI PEMBERDAYAAN</text>
+</svg>

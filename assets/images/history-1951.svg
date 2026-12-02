@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef8f1"/><stop offset="1" stop-color="#d5ecdd"/></linearGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20a464"/><stop offset="1" stop-color="#075c35"/></linearGradient>
+  </defs>
+  <rect width="640" height="260" rx="24" fill="url(#bg)"/>
+  <circle cx="510" cy="45" r="105" fill="#fff" opacity=".4"/>
+  <g transform="translate(205 24)">
+    <path d="M20 17h116q24 0 24 24v166H44q-24 0-24-24z" fill="#fff" stroke="#087f46" stroke-width="4"/>
+    <path d="M160 41q0-24 24-24h116v166q0 24-24 24H160z" fill="#fff" stroke="#087f46" stroke-width="4"/>
+    <path d="M44 41h93v133H44q-10 0-10-10V51q0-10 10-10" fill="url(#cover)"/>
+    <path d="M184 41h93q10 0 10 10v113q0 10-10 10h-93z" fill="#f3faf5"/>
+    <circle cx="90" cy="91" r="24" fill="#fff" opacity=".95"/>
+    <path d="M90 73l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z" fill="#087f46"/>
+    <text x="90" y="141" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="14" font-weight="700">MELATI</text>
+    <path d="M199 64h63M199 80h54M199 96h62M199 121h55M199 137h62" stroke="#a9cdb5" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="320" y="245" text-anchor="middle" fill="#075c35" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">ILUSTRASI MEDIA KADER</text>
+</svg>
