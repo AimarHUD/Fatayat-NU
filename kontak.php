@@ -35,8 +35,27 @@ $whatsapp = format_nomor_whatsapp((string) ($settings['whatsapp'] ?? ''));
 require __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/navbar.php';
 ?>
-<header class="page-header"><div class="container"><div class="breadcrumb-custom mb-2">Beranda / Kontak</div><h1>Hubungi Kami</h1></div></header>
-<main id="main-content" class="section"><div class="container"><div class="row g-5">
+<header class="contact-hero">
+  <div class="container contact-hero-inner">
+    <div class="contact-hero-copy">
+      <nav class="contact-hero-breadcrumb" aria-label="Breadcrumb">
+        <a href="<?= e(base_url('index.php')) ?>">Beranda</a>
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        <span aria-current="page">Kontak</span>
+      </nav>
+      <div class="contact-hero-kicker"><i class="bi bi-chat-heart" aria-hidden="true"></i> Mari terhubung</div>
+      <h1>Hubungi Kami</h1>
+      <p>Kami siap menerima pertanyaan, masukan, dan ajakan kolaborasi.</p>
+    </div>
+    <div class="contact-hero-art" aria-hidden="true">
+      <span class="contact-hero-orbit"></span>
+      <div class="contact-hero-icon"><i class="bi bi-envelope-heart"></i></div>
+      <span class="contact-hero-float"><i class="bi bi-chat-dots"></i></span>
+      <span class="contact-hero-caption">Kami siap mendengar</span>
+    </div>
+  </div>
+</header>
+<main id="main-content" class="section"><div class="container"><div class="row g-4">
   <section class="col-lg-5" aria-labelledby="contact-info-title">
     <div class="section-kicker">Informasi Kontak</div><h2 class="section-title mb-4" id="contact-info-title">Mari Terhubung</h2>
     <div class="content-box">

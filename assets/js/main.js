@@ -28,6 +28,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  const boardAccordions = Array.from(document.querySelectorAll('[data-board-accordion]'));
+  if (boardAccordions.length) {
+    const mobileBoard = window.matchMedia('(max-width: 767px)');
+    const setBoardAccordionState = () => {
+      boardAccordions.forEach(details => {
+        if (mobileBoard.matches) details.removeAttribute('open');
+        else details.setAttribute('open', '');
+      });
+    };
+    setBoardAccordionState();
+    mobileBoard.addEventListener('change', setBoardAccordionState);
+  }
+
   const hideNav = (restoreFocus = false) => {
     if (!navPanel || !window.bootstrap?.Collapse) return;
     window.bootstrap.Collapse.getOrCreateInstance(navPanel).hide();
@@ -38,19 +51,6 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', () => {
       if (window.innerWidth < 1200) hideNav();
     });
-
-    const boardAccordions = Array.from(document.querySelectorAll('[data-board-accordion]'));
-    if (boardAccordions.length) {
-      const mobileBoard = window.matchMedia('(max-width: 767px)');
-      const setBoardAccordionState = event => {
-        boardAccordions.forEach(details => {
-          if (event.matches) details.removeAttribute('open');
-          else details.setAttribute('open', '');
-        });
-      };
-      setBoardAccordionState(mobileBoard);
-      mobileBoard.addEventListener('change', setBoardAccordionState);
-    }
   });
 
   const fallbackCopy = text => {

@@ -4,7 +4,7 @@
       <?php if (local_asset_exists((string) ($settings['logo_path'] ?? ''))): ?>
         <img class="brand-logo" src="<?= e(base_url($settings['logo_path'])) ?>" alt="Logo <?= e($settings['nama_organisasi'] ?? 'Fatayat NU') ?>" width="48" height="48">
       <?php else: ?>
-        <span class="brand-mark brand-mark-placeholder" aria-hidden="true">TODO</span>
+        <span class="brand-mark brand-mark-placeholder" aria-hidden="true"><i class="bi bi-stars"></i></span>
       <?php endif; ?>
       <div class="brand-copy">
         <strong>FATAYAT NU</strong>
@@ -24,12 +24,11 @@
         <li class="nav-item"><a class="nav-link" href="<?= e(base_url('koperasi.php')) ?>">Koperasi</a></li>
         <li class="nav-item"><a class="nav-link" href="<?= e(base_url('kemitraan.php')) ?>">Kemitraan</a></li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="<?= e(base_url('tentang-kami.php')) ?>" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang Kami</a>
+          <a class="nav-link dropdown-toggle<?= ($activePage ?? '') === 'struktur-pengurus' ? ' active' : '' ?>" href="<?= e(base_url('tentang-kami.php')) ?>" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang Kami</a>
           <ul class="dropdown-menu">
             <li><a class="dropdown-item" href="<?= e(base_url('tentang-kami.php')) ?>">Profil Organisasi</a></li>
             <li><a class="dropdown-item" href="<?= e(base_url('tentang-kami.php#visi-misi')) ?>">Visi &amp; Misi</a></li>
-            <li><a class="dropdown-item" href="<?= e(base_url('struktur-organisasi.php')) ?>">Struktur Organisasi</a></li>
-            <li><a class="dropdown-item" href="<?= e(base_url('struktur-pengurus.php')) ?>">Struktur Pengurus</a></li>
+            <li><a class="dropdown-item<?= ($activePage ?? '') === 'struktur-pengurus' ? ' active' : '' ?>" href="<?= e(base_url('struktur-pengurus.php')) ?>"<?= ($activePage ?? '') === 'struktur-pengurus' ? ' aria-current="page"' : '' ?>>Struktur Pengurus</a></li>
           </ul>
         </li>
         <li class="nav-item donation-nav-item">

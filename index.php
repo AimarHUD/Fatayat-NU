@@ -12,8 +12,33 @@ $news = $pdo->query("SELECT b.*, k.nama kategori FROM berita b LEFT JOIN kategor
 $databaseGallery = $pdo->query('SELECT * FROM galeri ORDER BY created_at DESC LIMIT 8')->fetchAll();
 $gallery = array_merge($raker['photos'], $pkm['photos'], $databaseGallery);
 $partners = $pdo->query('SELECT * FROM mitra ORDER BY created_at DESC LIMIT 8')->fetchAll();
-$events = $pdo->query('SELECT * FROM agenda WHERE tanggal >= CURDATE() ORDER BY tanggal ASC, jam_mulai ASC LIMIT 3')->fetchAll();
-$agendaSpeakers = agenda_tokoh_per_agenda($pdo, array_column($events, 'id'));
+$agendaColumns = $pdo->query('SHOW COLUMNS FROM agenda')->fetchAll(PDO::FETCH_COLUMN);
+$usesCurrentAgendaSchema = in_array('tanggal', $agendaColumns, true) && in_array('jam_mulai', $agendaColumns, true);
+$usesLegacyAgendaSchema = in_array('tanggal_mulai', $agendaColumns, true) && in_array('status', $agendaColumns, true);
+if ($usesCurrentAgendaSchema) {
+    $events = $pdo->query('SELECT * FROM agenda WHERE tanggal >= CURDATE() ORDER BY tanggal ASC, jam_mulai ASC LIMIT 3')->fetchAll();
+    $agendaSpeakers = agenda_tokoh_per_agenda($pdo, array_column($events, 'id'));
+} elseif ($usesLegacyAgendaSchema) {
+    $events = $pdo->query("SELECT * FROM agenda WHERE status='publikasi' AND tanggal_mulai >= NOW() ORDER BY tanggal_mulai ASC LIMIT 3")->fetchAll();
+    $agendaSpeakers = [];
+} else {
+    throw new RuntimeException('Tabel agenda tidak memiliki kolom tanggal yang didukung.');
+}
+$boardRoster = require __DIR__ . '/data/struktur-pengurus.php';
+$dailyLeadership = $boardRoster['pimpinanHarian'];
+$dailyLeadershipCount = 1
+    + count($dailyLeadership['wakilKetua'])
+    + count($dailyLeadership['sekretaris'])
+    + count($dailyLeadership['bendahara']);
+$rosterPeopleCount = count($boardRoster['dewanPembina'])
+    + count($boardRoster['dewanKehormatan'])
+    + $dailyLeadershipCount;
+foreach ($boardRoster['bidang'] as $field) {
+    $rosterPeopleCount += 1 + count($field['anggota']);
+}
+foreach ($boardRoster['lembaga'] as $institution) {
+    $rosterPeopleCount += 1 + count($institution['anggota']);
+}
 $heroSlides = array_slice(array_merge(array_slice($raker['hero_photos'], 0, 2), $pkm['hero_photos'], $databaseGallery), 0, 5);
 $slidePlaceholders = [
     'TODO: unggah foto kegiatan resmi Fatayat NU PC Kota Tangerang.',
@@ -36,10 +61,10 @@ $needsSpeechReview = str_starts_with((string) ($settings['ketua_nama'] ?? ''), '
     || str_starts_with((string) ($settings['ketua_periode'] ?? ''), 'TODO')
     || str_contains((string) ($settings['ketua_sambutan'] ?? ''), 'Draf sambutan ini perlu ditinjau');
 $statDefinitions = [
-    ['key' => 'statistik_pac', 'label' => 'Pimpinan Anak Cabang', 'icon' => 'bi-diagram-3'],
-    ['key' => 'statistik_ranting', 'label' => 'Pimpinan Ranting', 'icon' => 'bi-people'],
-    ['key' => 'statistik_anggota', 'label' => 'Anggota Terdata', 'icon' => 'bi-person-hearts'],
-    ['key' => 'statistik_kegiatan', 'label' => 'Program & Kegiatan', 'icon' => 'bi-calendar2-check'],
+    ['value' => $rosterPeopleCount, 'label' => 'Pengurus Terdata', 'icon' => 'bi-person-hearts'],
+    ['value' => $dailyLeadershipCount, 'label' => 'Pimpinan Harian', 'icon' => 'bi-people'],
+    ['value' => count($boardRoster['bidang']), 'label' => 'Bidang Kerja', 'icon' => 'bi-diagram-3'],
+    ['value' => count($boardRoster['lembaga']), 'label' => 'Lembaga', 'icon' => 'bi-calendar2-check'],
 ];
 $whatsapp = format_nomor_whatsapp((string) ($settings['whatsapp'] ?? ''));
 $membershipUrl = $whatsapp !== ''
@@ -140,16 +165,15 @@ require __DIR__ . '/includes/navbar.php';
       <div class="text-center mx-auto section-heading" data-aos="fade-up">
         <div class="section-kicker">Fatayat NU dalam Angka</div>
         <h2 class="section-title" id="stats-title">Tumbuh Bersama Kader dan Masyarakat</h2>
-        <p class="section-desc">Angka hanya ditampilkan setelah diverifikasi oleh pengurus.</p>
+        <p class="section-desc">Ringkasan jumlah berdasarkan susunan pengurus PC Kota Tangerang periode 2025–2030.</p>
       </div>
       <div class="stats-grid">
         <?php foreach ($statDefinitions as $stat): ?>
-          <?php $value = trim((string) ($settings[$stat['key']] ?? '')); $isNumeric = $value !== '' && ctype_digit($value); ?>
+          <?php $value = (string) $stat['value']; ?>
           <article class="stat-card" data-aos="fade-up">
             <i class="bi <?= e($stat['icon']) ?>" aria-hidden="true"></i>
-            <strong<?= $isNumeric ? ' data-count="' . e($value) . '"' : '' ?>><?= $isNumeric ? '0' : 'TODO' ?></strong>
+            <strong data-count="<?= e($value) ?>"><?= e($value) ?></strong>
             <span><?= e($stat['label']) ?></span>
-            <?php if (!$isNumeric): ?><small>Menunggu data resmi</small><?php endif; ?>
           </article>
         <?php endforeach; ?>
       </div>
@@ -224,11 +248,22 @@ require __DIR__ . '/includes/navbar.php';
         <a href="<?= e(base_url('agenda.php')) ?>" class="btn btn-outline-success">Semua Agenda <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
       </div>
       <?php if ($events): ?>
-        <div class="agenda-card-grid agenda-card-grid--home">
-          <?php foreach ($events as $event): ?>
-            <?php require __DIR__ . '/includes/agenda-card.php'; ?>
-          <?php endforeach; ?>
-        </div>
+        <?php if ($usesLegacyAgendaSchema): ?>
+          <div class="agenda-list">
+            <?php foreach ($events as $event): ?>
+              <article class="agenda-card">
+                <div class="agenda-date"><strong><?= e(date('d', strtotime($event['tanggal_mulai']))) ?></strong><span><?= e(strtoupper(substr((explode(' ', tanggal_indonesia($event['tanggal_mulai']))[1] ?? ''), 0, 3))) ?></span></div>
+                <div class="agenda-details"><h3><?= e($event['judul']) ?></h3><p><?= e($event['deskripsi']) ?></p><div><span><i class="bi bi-calendar3" aria-hidden="true"></i> <?= e(tanggal_indonesia($event['tanggal_mulai'], true)) ?></span><?php if ($event['lokasi']): ?><span><i class="bi bi-geo-alt" aria-hidden="true"></i> <?= e($event['lokasi']) ?></span><?php endif; ?></div></div>
+              </article>
+            <?php endforeach; ?>
+          </div>
+        <?php else: ?>
+          <div class="agenda-card-grid agenda-card-grid--home">
+            <?php foreach ($events as $event): ?>
+              <?php require __DIR__ . '/includes/agenda-card.php'; ?>
+            <?php endforeach; ?>
+          </div>
+        <?php endif; ?>
       <?php else: ?>
         <div class="content-box empty-state"><i class="bi bi-calendar2-event" aria-hidden="true"></i><h3>Belum ada agenda mendatang</h3><p>Informasi agenda akan diperbarui setelah jadwal resmi tersedia.</p></div>
       <?php endif; ?>
@@ -272,9 +307,13 @@ require __DIR__ . '/includes/navbar.php';
     </div>
   </section>
 
-  <section class="cta-section">
+  <section class="cta-section" aria-labelledby="membership-cta-title">
     <div class="container cta-content">
-      <div><div class="section-kicker text-white-50">Mari Bertumbuh Bersama</div><h2>Bergabung dan berkontribusi untuk perempuan muda yang berdaya.</h2><p>Hubungi kami untuk mendapatkan informasi keanggotaan.</p></div>
+      <div class="cta-copy">
+        <div class="cta-kicker"><i class="bi bi-stars" aria-hidden="true"></i> Mari Bertumbuh Bersama</div>
+        <h2 id="membership-cta-title">Bergabung dan berkontribusi untuk perempuan muda yang berdaya.</h2>
+        <p>Hubungi kami untuk mendapatkan informasi keanggotaan.</p>
+      </div>
       <a href="<?= e($membershipUrl) ?>" class="btn btn-light px-4 py-3 fw-bold">Gabung Jadi Anggota <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
     </div>
   </section>

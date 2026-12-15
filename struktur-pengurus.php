@@ -6,7 +6,8 @@ require __DIR__ . '/includes/functions.php';
 $settings = settings($pdo);
 $board = require __DIR__ . '/data/struktur-pengurus.php';
 $pageTitle = 'Susunan Kepengurusan | ' . $settings['nama_organisasi'];
-$pageDescription = 'Susunan Kepengurusan Pimpinan Cabang Fatayat Nahdlatul Ulama Kota Tangerang periode 2025–2030.';
+$pageDescription = 'Susunan Kepengurusan ' . $board['organisasi'] . ' periode 2025–2030.';
+$activePage = 'struktur-pengurus';
 $periodLabel = str_replace(' - ', '–', $board['periode']);
 $logoPath = 'assets/images/logo.svg';
 
@@ -22,7 +23,7 @@ require __DIR__ . '/includes/navbar.php';
         <div class="structure-heading-copy">
           <p class="structure-heading-kicker">Struktur Kepengurusan</p>
           <h1>Susunan Kepengurusan</h1>
-          <p class="structure-heading-subtitle">Pimpinan Cabang Fatayat Nahdlatul Ulama Kota Tangerang — Periode <?= e($periodLabel) ?></p>
+          <p class="structure-heading-subtitle"><?= e($board['organisasi']) ?> — Periode <?= e($periodLabel) ?></p>
         </div>
         <img src="<?= e(base_url($logoPath)) ?>" alt="Logo Fatayat NU Kota Tangerang" width="72" height="72">
       </div>
@@ -108,7 +109,7 @@ require __DIR__ . '/includes/navbar.php';
       </div>
       <div class="structure-field-grid">
         <?php foreach ($board['bidang'] as $index => $field): ?>
-          <details class="structure-detail-card structure-field-card" data-board-accordion<?= $index === 0 ? ' open' : '' ?> data-aos="fade-up">
+          <details class="structure-detail-card structure-field-card" data-board-accordion open data-aos="fade-up">
             <summary><span><?= e($field['nama']) ?></span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
             <div class="structure-detail-content">
               <h3 class="structure-highlight-label">Koordinator</h3>

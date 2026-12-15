@@ -21,8 +21,9 @@ require __DIR__ . '/includes/navbar.php';
       </div>
       <article class="donation-account-card">
         <div class="donation-bank-heading">
-          <span class="donation-bank-badge"><?= e($donationAccount['bank_label']) ?></span>
+          <span class="donation-bank-badge"><i class="bi bi-bank" aria-hidden="true"></i><?= e($donationAccount['bank_label']) ?></span>
           <span class="donation-bank-name"><?= e($donationAccount['bank_name']) ?></span>
+          <span class="donation-account-status"><i class="bi bi-shield-check" aria-hidden="true"></i> Rekening resmi</span>
         </div>
         <div class="donation-account-details">
           <span class="donation-account-label">Nomor rekening</span>

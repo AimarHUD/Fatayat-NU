@@ -6,7 +6,7 @@
           <?php if (local_asset_exists((string) ($settings['logo_path'] ?? ''))): ?>
           <img class="brand-logo brand-logo-footer" src="<?= e(base_url($settings['logo_path'])) ?>" alt="Logo <?= e($settings['nama_organisasi'] ?? 'Fatayat NU') ?>" width="48" height="48">
           <?php else: ?>
-          <span class="brand-mark brand-mark-light brand-mark-placeholder" aria-hidden="true">TODO</span>
+          <span class="brand-mark brand-mark-light brand-mark-placeholder" aria-hidden="true"><i class="bi bi-stars"></i></span>
           <?php endif; ?>
           <div><strong class="footer-brand"><?= e($settings['nama_organisasi'] ?? 'FATAYAT NU') ?></strong></div>
         </div>
@@ -27,16 +27,15 @@
           <li><a href="<?= e(base_url('koperasi.php')) ?>">Koperasi</a></li>
           <li><a href="<?= e(base_url('kemitraan.php')) ?>">Kemitraan</a></li>
           <li><a href="<?= e(base_url('tentang-kami.php')) ?>">Tentang Kami</a></li>
-          <li><a href="<?= e(base_url('struktur-organisasi.php')) ?>">Struktur Organisasi</a></li>
           <li><?php $donationLabel = 'Donasi'; $donationClass = 'donation-action--footer'; require __DIR__ . '/donation-link.php'; ?></li>
         </ul>
       </div>
       <div class="col-6 col-lg-3">
         <h3>Kontak</h3>
         <ul class="footer-contact">
-          <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span><?= e($settings['alamat'] ?: 'TODO: alamat sekretariat') ?></span></li>
-          <li><i class="bi bi-envelope" aria-hidden="true"></i><span><?= e($settings['email'] ?: 'TODO: email resmi') ?></span></li>
-          <li><i class="bi bi-whatsapp" aria-hidden="true"></i><span><?= e($settings['whatsapp'] ?: 'TODO: nomor WhatsApp') ?></span></li>
+          <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span><?= e($settings['alamat'] ?: 'Alamat belum tersedia') ?></span></li>
+          <li><i class="bi bi-envelope" aria-hidden="true"></i><span><?= e($settings['email'] ?: 'Email belum tersedia') ?></span></li>
+          <li><i class="bi bi-whatsapp" aria-hidden="true"></i><span><?= e($settings['whatsapp'] ?: 'Kontak WhatsApp belum tersedia') ?></span></li>
         </ul>
       </div>
       <div class="col-lg-3">

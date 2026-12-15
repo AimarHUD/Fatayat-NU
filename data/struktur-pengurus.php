@@ -4,6 +4,7 @@ declare(strict_types=1);
 // Isi foto dengan path lokal seperti assets/images/pengurus/nama-file.jpg setelah foto resmi tersedia.
 return [
     'periode' => '2025 - 2030',
+    'organisasi' => 'Pimpinan Cabang Fatayat Nahdlatul Ulama Kota Tangerang',
     'penasehat' => [
         'Ketua PC NU Kota Tangerang',
         'Ketua PC Muslimat NU Kota Tangerang',
