@@ -1,4 +1,4 @@
-# Website Fatayat NU PC Kabupaten Tangerang
+# Website Fatayat NU PC Kota Tangerang
 
 Website organisasi berbasis PHP Native 8, MySQL/PDO, Bootstrap 5, dan JavaScript tanpa proses build.
 
@@ -29,10 +29,14 @@ Segera ubah password administrator setelah instalasi. Password demo telah disimp
 - Logo dan foto harus berupa file lokal yang berizin; tidak ada logo, foto, tautan sosial, jumlah anggota, atau agenda resmi yang disediakan sebagai data contoh.
 - Dokumentasi Raker II PC Fatayat NU Kota Tangerang dan foto PKM Kecamatan Ciledug ditampilkan terpisah dan diberi atribusi pada Beranda, Galeri, dan arsip Agenda. Foto lokal berada di `assets/images/raker-kota-tangerang/` dan `assets/images/pkm-ciledug/`; datanya dikelola lewat `config/raker.php` dan `config/pkm.php`. Penyelenggara serta tanggal kegiatan PKM belum terkonfirmasi.
 
-## Konfigurasi kanal donasi
-- `DONATION_URL_PUSAT` saat ini memakai `https://peduli.nu.or.id/` sesuai URL yang diberikan pengelola. Isi `DONATION_URL_PC` jika kanal PC resmi sudah dikonfirmasi; URL PC akan diprioritaskan.
-- Isi URL hanya dengan alamat situs HTTPS resmi yang sudah diverifikasi. Nama platform pada `DONATION_NAME_PC` dan `DONATION_NAME_PUSAT` bersifat opsional.
-- Seluruh tautan Donasi memakai satu resolver; URL PC diprioritaskan, URL pusat menjadi fallback, dan tombol nonaktif jika keduanya belum valid. Tidak ada pembayaran yang diproses di website ini.
+## Donasi
+- Informasi rekening donasi dikelola di `config/donation-account.php`.
+- Tombol Donasi membuka halaman rekening khusus di `donasi.php`. Tidak ada pembayaran yang diproses di website.
+
+## Struktur Pengurus
+- Halaman struktur pengurus tersedia di `/struktur-pengurus`.
+- Data jabatan, pengurus, dan kontak dikelola di `data/struktur-pengurus.php`.
+- Letakkan foto pengurus resmi di `assets/images/pengurus/`, lalu isi path lokal pada field `foto` di file data. Foto kosong otomatis menampilkan avatar.
 
 ## Struktur penting
 - `index.php` dan halaman publik

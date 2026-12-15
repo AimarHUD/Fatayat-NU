@@ -1,7 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-  if (document.body.dataset.donationConfigured === 'false' && document.body.dataset.development === 'true') {
-    console.warn('DONATION_URL belum dikonfigurasi');
-  }
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const loader = document.querySelector('.page-loader');
   if (loader) window.setTimeout(() => loader.classList.add('hide'), 350);
@@ -23,9 +20,12 @@ document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo({top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth'});
   });
 
-  document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+  document.querySelectorAll('.navbar-nav .nav-link, .navbar-nav .dropdown-item').forEach(link => {
     const url = new URL(link.href, window.location.href);
-    if (url.pathname === window.location.pathname && url.hash === window.location.hash) link.classList.add('active');
+    if (url.pathname === window.location.pathname && url.hash === window.location.hash) {
+      link.classList.add('active');
+      link.closest('.dropdown')?.querySelector('.dropdown-toggle')?.classList.add('active');
+    }
   });
 
   const hideNav = (restoreFocus = false) => {
@@ -38,7 +38,80 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', () => {
       if (window.innerWidth < 1200) hideNav();
     });
+
+    const boardAccordions = Array.from(document.querySelectorAll('[data-board-accordion]'));
+    if (boardAccordions.length) {
+      const mobileBoard = window.matchMedia('(max-width: 767px)');
+      const setBoardAccordionState = event => {
+        boardAccordions.forEach(details => {
+          if (event.matches) details.removeAttribute('open');
+          else details.setAttribute('open', '');
+        });
+      };
+      setBoardAccordionState(mobileBoard);
+      mobileBoard.addEventListener('change', setBoardAccordionState);
+    }
   });
+
+  const fallbackCopy = text => {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    try {
+      textarea.select();
+      textarea.setSelectionRange(0, textarea.value.length);
+      return document.execCommand('copy');
+    } finally {
+      textarea.remove();
+    }
+  };
+  const copyText = async text => {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Use the legacy copy method if clipboard access is unavailable.
+      }
+    }
+    try {
+      return fallbackCopy(text);
+    } catch {
+      return false;
+    }
+  };
+  document.querySelectorAll('[data-copy-account]').forEach(button => {
+    const label = button.querySelector('[data-copy-label]');
+    const feedback = button.parentElement.querySelector('[data-copy-feedback]');
+    const defaultLabel = label?.textContent ?? 'Salin Nomor Rekening';
+    let resetTimer = 0;
+    button.addEventListener('click', async () => {
+      const accountNumber = (button.dataset.copyAccount ?? '').replace(/\s+/g, '');
+      if (!/^\d+$/.test(accountNumber)) {
+        if (feedback) feedback.textContent = 'Nomor rekening tidak valid.';
+        return;
+      }
+      button.disabled = true;
+      const copied = await copyText(accountNumber);
+      button.disabled = false;
+      window.clearTimeout(resetTimer);
+      if (copied) {
+        if (label) label.textContent = 'Tersalin ✓';
+        if (feedback) feedback.textContent = 'Nomor rekening berhasil disalin.';
+      } else {
+        if (label) label.textContent = defaultLabel;
+        if (feedback) feedback.textContent = 'Tidak dapat menyalin otomatis. Silakan salin nomor rekening secara manual.';
+      }
+      resetTimer = window.setTimeout(() => {
+        if (label) label.textContent = defaultLabel;
+        if (feedback) feedback.textContent = '';
+      }, 2000);
+    });
+  });
+
   document.addEventListener('click', event => {
     if (window.innerWidth < 1200 && navPanel?.classList.contains('show') && navbar && !navbar.contains(event.target)) hideNav();
   });

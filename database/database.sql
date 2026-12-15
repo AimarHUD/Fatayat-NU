@@ -128,29 +128,29 @@ INSERT INTO kategori_berita (nama, slug) VALUES
 ('Pengumuman', 'pengumuman');
 
 INSERT INTO pengaturan_website (setting_key, setting_value) VALUES
-('nama_organisasi', 'FATAYAT NU PC KABUPATEN TANGERANG'),
+('nama_organisasi', 'FATAYAT NU PC KOTA TANGERANG'),
 ('public_url', ''),
 ('logo_path', ''),
-('alamat', ''),
-('email', ''),
+('alamat', 'Jln.Mayjen Sutoyo, Lapangan Ahmad Yani Kelurahan Sukarasa Kota Tangerang'),
+('email', 'fatayatnukotangerang@gmail.com'),
 ('whatsapp', ''),
 ('instagram', ''),
 ('facebook', ''),
 ('youtube', ''),
 ('tiktok', ''),
-('ketua_nama', 'TODO: isi nama ketua PC'),
-('ketua_jabatan', 'Ketua PC Fatayat NU Kabupaten Tangerang'),
+('ketua_nama', 'Frida Amarilis, S.H.I'),
+('ketua_jabatan', 'Ketua PC Fatayat NU Kota Tangerang'),
 ('ketua_periode', 'TODO: isi periode kepengurusan'),
-('ketua_foto', ''),
-('ketua_sambutan', 'Assalamu''alaikum Warahmatullahi Wabarakatuh.\n\nSelamat datang di website resmi Fatayat NU PC Kabupaten Tangerang. Website ini menjadi ruang informasi dan silaturahmi bagi kader serta masyarakat.\n\nDengan semangat perempuan muda berdaya, kami berikhtiar menguatkan pengkaderan, pendidikan, kepedulian sosial, dan kemandirian perempuan. Draf sambutan ini perlu ditinjau dan disahkan oleh ketua.\n\nMari berkolaborasi untuk menghadirkan manfaat bagi umat dan bangsa. Wassalamu''alaikum Warahmatullahi Wabarakatuh.'),
+('ketua_foto', 'assets/images/ketua-frida-amarilis.png'),
+('ketua_sambutan', 'Assalamu''alaikum Warahmatullahi Wabarakatuh.\n\nSelamat datang di website resmi Fatayat NU PC Kota Tangerang. Website ini menjadi ruang informasi dan silaturahmi bagi kader serta masyarakat.\n\nDengan semangat perempuan muda berdaya, kami berikhtiar menguatkan pengkaderan, pendidikan, kepedulian sosial, dan kemandirian perempuan. Draf sambutan ini perlu ditinjau dan disahkan oleh ketua.\n\nMari berkolaborasi untuk menghadirkan manfaat bagi umat dan bangsa. Wassalamu''alaikum Warahmatullahi Wabarakatuh.'),
 ('statistik_pac', ''),
 ('statistik_ranting', ''),
 ('statistik_anggota', ''),
 ('statistik_kegiatan', ''),
-('tentang_singkat', 'Fatayat Nahdlatul Ulama PC Kabupaten Tangerang berkomitmen melayani, memberdayakan, dan mendampingi perempuan muda melalui pengkaderan, pendidikan, sosial, ekonomi, dan kemitraan.');
+('tentang_singkat', 'Fatayat Nahdlatul Ulama PC Kota Tangerang berkomitmen melayani, memberdayakan, dan mendampingi perempuan muda melalui pengkaderan, pendidikan, sosial, ekonomi, dan kemitraan.');
 
 INSERT INTO berita (kategori_id, judul, slug, ringkasan, isi, penulis, status) VALUES
-(1, 'Fatayat NU Kabupaten Tangerang Melaksanakan Penguatan Kader', 'fatayat-nu-melaksanakan-penguatan-kader',
+(1, 'Fatayat NU Kota Tangerang Melaksanakan Penguatan Kader', 'fatayat-nu-kota-tangerang-melaksanakan-penguatan-kader',
  'Penguatan wawasan dan kepemimpinan bagi kader perempuan muda.',
  '<p>Kegiatan penguatan kader menjadi sarana untuk meningkatkan wawasan kebangsaan, kepemimpinan, dan kontribusi perempuan muda bagi masyarakat.</p>',
  'Admin', 'draft'),

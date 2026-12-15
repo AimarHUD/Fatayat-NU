@@ -35,7 +35,7 @@ return [
     'date_label' => '28–29 November 2026',
     'location' => 'Bogor',
     'description' => 'Rangkaian upgrading dan rapat kerja dengan tema evaluasi, konsolidasi, dan akselerasi program kerja menuju Fatayat NU yang adaptif dan berdampak.',
-    'disclosure' => 'Dokumentasi ini berasal dari PC Fatayat NU Kota Tangerang, bukan kegiatan PC Kabupaten Tangerang.',
+    'disclosure' => 'Dokumentasi kegiatan PC Fatayat NU Kota Tangerang.',
     'source_url' => 'https://drive.google.com/drive/folders/1CjN_T_2T7IFWO3UjcSLbTQm5jth4PyeE',
     'photos' => $photos,
     'hero_photos' => [$photos[2], $photos[3], $photos[0]],

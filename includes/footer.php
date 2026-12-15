@@ -13,7 +13,7 @@
         <p><?= e($settings['tentang_singkat'] ?? '') ?></p>
         <div class="socials">
           <?php foreach (['instagram' => 'instagram', 'youtube' => 'youtube', 'facebook' => 'facebook', 'tiktok' => 'tiktok'] as $network => $icon): ?>
-            <?php if (!empty($settings[$network])): ?><a href="<?= e($settings[$network]) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= e(ucfirst($network)) ?> Fatayat NU Kabupaten Tangerang"><i class="bi bi-<?= e($icon) ?>"></i></a><?php endif; ?>
+            <?php if (!empty($settings[$network])): ?><a href="<?= e($settings[$network]) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= e(ucfirst($network)) ?> Fatayat NU Kota Tangerang"><i class="bi bi-<?= e($icon) ?>"></i></a><?php endif; ?>
           <?php endforeach; ?>
         </div>
       </div>
@@ -45,7 +45,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; <?= date('Y') ?> <?= e($settings['nama_organisasi'] ?? 'Fatayat NU PC Kabupaten Tangerang') ?>. Seluruh hak cipta dilindungi.</span>
+      <span>&copy; <?= date('Y') ?> <?= e($settings['nama_organisasi'] ?? 'Fatayat NU PC Kota Tangerang') ?>. Seluruh hak cipta dilindungi.</span>
       <a href="<?= e(base_url('admin/login.php')) ?>">Admin</a>
     </div>
   </div>
@@ -53,6 +53,6 @@
 <button class="back-to-top" id="backToTop" aria-label="Kembali ke atas"><i class="bi bi-arrow-up"></i></button>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-<script src="<?= e(base_url('assets/js/main.js')) ?>"></script>
+<script src="<?= e(base_url('assets/js/main.js')) ?>?v=<?= e((string) filemtime(__DIR__ . '/../assets/js/main.js')) ?>"></script>
 </body>
 </html>

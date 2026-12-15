@@ -6,8 +6,8 @@ require_once __DIR__ . '/includes/functions.php';
 $settings = settings($pdo);
 $raker = require __DIR__ . '/config/raker.php';
 $pkm = require __DIR__ . '/config/pkm.php';
-$pageTitle = 'Fatayat NU PC Kabupaten Tangerang';
-$pageDescription = 'Informasi organisasi, berita, agenda, kegiatan, dan program pemberdayaan perempuan muda Fatayat NU PC Kabupaten Tangerang.';
+$pageTitle = 'Fatayat NU PC Kota Tangerang';
+$pageDescription = 'Informasi organisasi, berita, agenda, kegiatan, dan program pemberdayaan perempuan muda Fatayat NU PC Kota Tangerang.';
 $news = $pdo->query("SELECT b.*, k.nama kategori FROM berita b LEFT JOIN kategori_berita k ON k.id=b.kategori_id WHERE b.status='publikasi' ORDER BY b.created_at DESC LIMIT 3")->fetchAll();
 $databaseGallery = $pdo->query('SELECT * FROM galeri ORDER BY created_at DESC LIMIT 8')->fetchAll();
 $gallery = array_merge($raker['photos'], $pkm['photos'], $databaseGallery);
@@ -15,7 +15,7 @@ $partners = $pdo->query('SELECT * FROM mitra ORDER BY created_at DESC LIMIT 8')-
 $events = $pdo->query("SELECT * FROM agenda WHERE status='publikasi' AND tanggal_mulai >= NOW() ORDER BY tanggal_mulai ASC LIMIT 3")->fetchAll();
 $heroSlides = array_slice(array_merge(array_slice($raker['hero_photos'], 0, 2), $pkm['hero_photos'], $databaseGallery), 0, 5);
 $slidePlaceholders = [
-    'TODO: unggah foto kegiatan resmi Fatayat NU PC Kabupaten Tangerang.',
+    'TODO: unggah foto kegiatan resmi Fatayat NU PC Kota Tangerang.',
     'TODO: tambahkan dokumentasi kegiatan organisasi yang telah diverifikasi.',
     'TODO: gunakan foto kegiatan dengan izin publikasi.',
 ];
@@ -42,7 +42,7 @@ $statDefinitions = [
 ];
 $whatsapp = format_nomor_whatsapp((string) ($settings['whatsapp'] ?? ''));
 $membershipUrl = $whatsapp !== ''
-    ? 'https://wa.me/' . $whatsapp . '?text=' . rawurlencode('Assalamu\'alaikum, saya ingin mengetahui informasi keanggotaan Fatayat NU PC Kabupaten Tangerang.')
+    ? 'https://wa.me/' . $whatsapp . '?text=' . rawurlencode('Assalamu\'alaikum, saya ingin mengetahui informasi keanggotaan Fatayat NU PC Kota Tangerang.')
     : base_url('kontak.php?subjek=' . rawurlencode('Informasi Keanggotaan'));
 
 require __DIR__ . '/includes/header.php';
@@ -54,7 +54,7 @@ require __DIR__ . '/includes/navbar.php';
       <div class="hero-content" data-aos="fade-up">
         <div class="hero-badge"><i class="bi bi-flower1" aria-hidden="true"></i> Perempuan muda berdaya</div>
         <h1 id="hero-title">FATAYAT <span>NAHDLATUL ULAMA</span></h1>
-        <p>Pimpinan Cabang Kabupaten Tangerang. Berjuang menghadirkan perempuan muda yang berilmu, berakhlak, mandiri, dan berdampak bagi umat serta bangsa.</p>
+        <p>Pimpinan Cabang Kota Tangerang. Berjuang menghadirkan perempuan muda yang berilmu, berakhlak, mandiri, dan berdampak bagi umat serta bangsa.</p>
         <div class="hero-actions">
           <a class="btn btn-primary-custom" href="<?= e($membershipUrl) ?>">Gabung Jadi Anggota <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
           <a class="btn btn-outline-custom" href="<?= e(base_url('tentang-kami.php')) ?>">Kenali Kami</a>
@@ -114,7 +114,7 @@ require __DIR__ . '/includes/navbar.php';
         </div>
         <figcaption class="welcome-person">
           <strong><?= e($settings['ketua_nama'] ?? 'TODO: isi nama ketua PC') ?></strong>
-          <span><?= e($settings['ketua_jabatan'] ?? 'Ketua PC Fatayat NU Kabupaten Tangerang') ?></span>
+          <span><?= e($settings['ketua_jabatan'] ?? 'Ketua PC Fatayat NU Kota Tangerang') ?></span>
           <small><?= e($settings['ketua_periode'] ?? 'TODO: isi periode kepengurusan') ?></small>
         </figcaption>
       </figure>
@@ -257,25 +257,23 @@ require __DIR__ . '/includes/navbar.php';
     </div>
   </section>
 
-  <section class="section donation-section" aria-labelledby="donation-title">
+  <section class="section donation-section" aria-labelledby="donation-hero-title">
     <div class="container donation-layout">
       <div class="donation-content">
-        <div class="section-kicker"><i class="bi bi-heart-fill" aria-hidden="true"></i> Berbagi Kebaikan</div>
-        <h2 class="section-title" id="donation-title">Mari Berdonasi untuk Perempuan dan Anak</h2>
-        <p class="donation-intro">TODO: Tinjau dan sesuaikan pengantar ini dengan program sosial resmi sebelum dipublikasikan. Dukungan kebaikan dapat disalurkan melalui kanal donasi resmi Fatayat NU.</p>
+        <div class="section-kicker"><i class="bi bi-heart-fill" aria-hidden="true"></i> BERBAGI KEBAIKAN</div>
+        <h2 class="section-title" id="donation-hero-title">Mari Berdonasi untuk Perempuan dan Anak</h2>
+        <p class="donation-intro">Setiap donasi Anda membantu program sosial Fatayat NU untuk perempuan dan anak. Salurkan kebaikan Anda melalui rekening resmi di bawah ini.</p>
         <div class="donation-cta">
-          <?php $donationLabel = 'Donasi Sekarang'; $donationClass = 'donation-action--primary'; require __DIR__ . '/includes/donation-link.php'; ?>
-          <?php if ($donationDestination !== null): ?>
-            <?php $donationName = $donationDestination['name'] ?: ($donationDestination['source'] === 'pc' ? 'situs donasi utama Fatayat NU PC Kabupaten Tangerang' : 'situs donasi resmi Fatayat NU pusat'); ?>
-            <p class="donation-note">Anda akan diarahkan ke <?= e($donationName) ?>.</p>
-          <?php else: ?>
-            <p class="donation-note">Kanal donasi segera tersedia. Situs resmi belum dikonfigurasi.</p>
-          <?php endif; ?>
+          <a class="donation-action donation-action--primary" href="<?= e(base_url('donasi.php')) ?>">
+            <span>Donasi Sekarang</span>
+            <i class="bi bi-heart-fill" aria-hidden="true"></i>
+          </a>
+          <p class="donation-note">Anda akan diarahkan ke informasi rekening donasi resmi.</p>
         </div>
-        <ul class="donation-checklist" aria-label="Informasi yang perlu dikonfirmasi">
-          <li><i class="bi bi-shield-check" aria-hidden="true"></i><span>TODO: Verifikasi tujuan penyaluran donasi.</span></li>
-          <li><i class="bi bi-people" aria-hidden="true"></i><span>TODO: Konfirmasi pihak pengelola resmi.</span></li>
-          <li><i class="bi bi-clipboard2-check" aria-hidden="true"></i><span>TODO: Konfirmasi ketersediaan laporan penyaluran.</span></li>
+        <ul class="donation-checklist" aria-label="Informasi donasi">
+          <li><i class="bi bi-shield-check" aria-hidden="true"></i><span>Rekening resmi atas nama organisasi</span></li>
+          <li><i class="bi bi-people" aria-hidden="true"></i><span>Periksa kembali nama penerima sebelum transfer</span></li>
+          <li><i class="bi bi-clipboard2-check" aria-hidden="true"></i><span>Simpan bukti transfer Anda</span></li>
         </ul>
       </div>
       <div class="donation-art" aria-hidden="true">

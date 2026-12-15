@@ -4,7 +4,7 @@ require __DIR__ . '/config/database.php';
 require __DIR__ . '/includes/functions.php';
 $settings = settings($pdo);
 $pageTitle = 'Kontak | ' . $settings['nama_organisasi'];
-$pageDescription = 'Hubungi Fatayat NU PC Kabupaten Tangerang.';
+$pageDescription = 'Hubungi Fatayat NU PC Kota Tangerang.';
 $success = '';
 $error = '';
 $form = [

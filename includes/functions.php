@@ -81,64 +81,6 @@ function settings(PDO $pdo): array
     return $settings;
 }
 
-function getDonationDestination(?array $config = null): ?array
-{
-    $config = $config ?? require __DIR__ . '/../config/donation.php';
-    $utmSource = trim((string) ($config['DONATION_UTM_SOURCE'] ?? '')) ?: 'website-fatayat-tangerang';
-    $destinations = [
-        ['url' => 'DONATION_URL_PC', 'name' => 'DONATION_NAME_PC', 'source' => 'pc'],
-        ['url' => 'DONATION_URL_PUSAT', 'name' => 'DONATION_NAME_PUSAT', 'source' => 'pusat'],
-    ];
-
-    foreach ($destinations as $destination) {
-        $candidate = trim((string) ($config[$destination['url']] ?? ''));
-        if (
-            $candidate === ''
-            || preg_match('/[\x00-\x20]/', $candidate)
-            || !preg_match('/^https:\/\//i', $candidate)
-            || filter_var($candidate, FILTER_VALIDATE_URL) === false
-        ) {
-            continue;
-        }
-
-        $parts = parse_url($candidate);
-        if (
-            $parts === false
-            || strtolower((string) ($parts['scheme'] ?? '')) !== 'https'
-            || empty($parts['host'])
-            || isset($parts['user'])
-            || isset($parts['pass'])
-        ) {
-            continue;
-        }
-
-        $query = [];
-        if (!empty($parts['query'])) {
-            parse_str($parts['query'], $query);
-        }
-        $query['utm_source'] = $utmSource;
-        $query['utm_medium'] = 'website';
-        $query['utm_campaign'] = 'donasi';
-
-        $url = 'https://' . $parts['host'];
-        if (isset($parts['port'])) {
-            $url .= ':' . $parts['port'];
-        }
-        $url .= $parts['path'] ?? '';
-        $url .= '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
-        if (isset($parts['fragment'])) {
-            $url .= '#' . $parts['fragment'];
-        }
-
-        return [
-            'url' => $url,
-            'name' => trim((string) ($config[$destination['name']] ?? '')),
-            'source' => $destination['source'],
-        ];
-    }
-
-    return null;
-}
 
 function tanggal_indonesia(string $date, bool $includeTime = false): string
 {

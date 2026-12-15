@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);require __DIR__.'/config/database.php';require __DIR__.'/includes/functions.php';
-$settings=settings($pdo);$pageTitle='Kemitraan | '.$settings['nama_organisasi'];$pageDescription='Informasi dan formulir pengajuan kemitraan Fatayat NU PC Kabupaten Tangerang.';$success='';
+$settings=settings($pdo);$pageTitle='Kemitraan | '.$settings['nama_organisasi'];$pageDescription='Informasi dan formulir pengajuan kemitraan Fatayat NU PC Kota Tangerang.';$success='';
 $pageBanner=['theme'=>'partnership','breadcrumb'=>'Kemitraan','kicker'=>'Bersama memberi dampak','kicker_icon'=>'bi-people','title'=>'Jalin Kemitraan Berdampak','description'=>'Membuka ruang kolaborasi untuk saling menguatkan program dan menghadirkan manfaat bagi masyarakat.','art_icon'=>'bi-people-fill','float_icon_one'=>'bi-diagram-3','float_icon_two'=>'bi-heart-fill','label_icon'=>'bi-link-45deg','art_label'=>'Kolaborasi bermakna'];
 if($_SERVER['REQUEST_METHOD']==='POST'){
  if(!verify_csrf()){$error='Sesi formulir tidak valid. Silakan muat ulang halaman.';}else{

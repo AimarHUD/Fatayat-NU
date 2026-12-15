@@ -4,7 +4,7 @@ require __DIR__ . '/config/database.php';
 require __DIR__ . '/includes/functions.php';
 $settings = settings($pdo);
 $pageTitle = 'Struktur Organisasi | ' . $settings['nama_organisasi'];
-$pageDescription = 'Susunan pengurus Fatayat NU PC Kabupaten Tangerang.';
+$pageDescription = 'Susunan pengurus Fatayat NU PC Kota Tangerang.';
 $board = $pdo->query('SELECT * FROM pengurus ORDER BY id')->fetchAll();
 require __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/navbar.php';

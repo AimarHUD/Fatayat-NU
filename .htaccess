@@ -1,0 +1,3 @@
+Options -MultiViews
+RewriteEngine On
+RewriteRule ^struktur-pengurus/?$ struktur-pengurus.php [END,QSA]

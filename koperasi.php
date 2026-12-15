@@ -1,5 +1,5 @@
 <?php
-declare(strict_types=1);require __DIR__.'/config/database.php';require __DIR__.'/includes/functions.php';$settings=settings($pdo);$pageTitle='Koperasi | '.$settings['nama_organisasi'];$pageDescription='Informasi koperasi dan produk UMKM kader Fatayat NU PC Kabupaten Tangerang.';
+declare(strict_types=1);require __DIR__.'/config/database.php';require __DIR__.'/includes/functions.php';$settings=settings($pdo);$pageTitle='Koperasi | '.$settings['nama_organisasi'];$pageDescription='Informasi koperasi dan produk UMKM kader Fatayat NU PC Kota Tangerang.';
 $pageBanner=['theme'=>'cooperative','breadcrumb'=>'Koperasi','kicker'=>'Kemandirian ekonomi','kicker_icon'=>'bi-flower1','title'=>'Koperasi & Ekonomi Perempuan','description'=>'Ruang untuk saling mendukung, mengembangkan usaha, dan menguatkan kemandirian ekonomi kader.','art_icon'=>'bi-bag-heart','float_icon_one'=>'bi-shop-window','float_icon_two'=>'bi-piggy-bank','label_icon'=>'bi-heart-pulse','art_label'=>'Usaha bertumbuh'];
 $products=$pdo->query("SELECT * FROM produk_koperasi ORDER BY created_at DESC")->fetchAll();
 require __DIR__.'/includes/header.php';require __DIR__.'/includes/navbar.php';

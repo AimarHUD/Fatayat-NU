@@ -4,14 +4,14 @@ require __DIR__ . '/config/database.php';
 require __DIR__ . '/includes/functions.php';
 $settings = settings($pdo);
 $pageTitle = 'Berita | ' . $settings['nama_organisasi'];
-$pageDescription = 'Berita dan informasi terbaru Fatayat NU PC Kabupaten Tangerang.';
+$pageDescription = 'Berita dan informasi terbaru Fatayat NU PC Kota Tangerang.';
 $pageBanner = [
     'theme' => 'news',
     'breadcrumb' => 'Berita',
     'kicker' => 'Kabar & informasi',
     'kicker_icon' => 'bi-megaphone',
     'title' => 'Berita & Informasi',
-    'description' => 'Kisah, kabar, dan informasi seputar gerak Fatayat NU PC Kabupaten Tangerang.',
+    'description' => 'Kisah, kabar, dan informasi seputar gerak Fatayat NU PC Kota Tangerang.',
     'art_icon' => 'bi-newspaper',
     'float_icon_one' => 'bi-chat-square-text',
     'float_icon_two' => 'bi-bookmark-heart',

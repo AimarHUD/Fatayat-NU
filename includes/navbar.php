@@ -8,7 +8,7 @@
       <?php endif; ?>
       <div class="brand-copy">
         <strong>FATAYAT NU</strong>
-        <span>PC Kabupaten Tangerang</span>
+        <span>PC Kota Tangerang</span>
       </div>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-expanded="false" aria-controls="mainNav" aria-label="Buka navigasi">
@@ -29,6 +29,7 @@
             <li><a class="dropdown-item" href="<?= e(base_url('tentang-kami.php')) ?>">Profil Organisasi</a></li>
             <li><a class="dropdown-item" href="<?= e(base_url('tentang-kami.php#visi-misi')) ?>">Visi &amp; Misi</a></li>
             <li><a class="dropdown-item" href="<?= e(base_url('struktur-organisasi.php')) ?>">Struktur Organisasi</a></li>
+            <li><a class="dropdown-item" href="<?= e(base_url('struktur-pengurus')) ?>">Struktur Pengurus</a></li>
           </ul>
         </li>
         <li class="nav-item donation-nav-item">
