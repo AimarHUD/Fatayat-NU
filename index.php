@@ -4,13 +4,16 @@ require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/functions.php';
 
 $settings = settings($pdo);
+$raker = require __DIR__ . '/config/raker.php';
+$pkm = require __DIR__ . '/config/pkm.php';
 $pageTitle = 'Fatayat NU PC Kabupaten Tangerang';
 $pageDescription = 'Informasi organisasi, berita, agenda, kegiatan, dan program pemberdayaan perempuan muda Fatayat NU PC Kabupaten Tangerang.';
 $news = $pdo->query("SELECT b.*, k.nama kategori FROM berita b LEFT JOIN kategori_berita k ON k.id=b.kategori_id WHERE b.status='publikasi' ORDER BY b.created_at DESC LIMIT 3")->fetchAll();
-$gallery = $pdo->query('SELECT * FROM galeri ORDER BY created_at DESC LIMIT 8')->fetchAll();
+$databaseGallery = $pdo->query('SELECT * FROM galeri ORDER BY created_at DESC LIMIT 8')->fetchAll();
+$gallery = array_merge($raker['photos'], $pkm['photos'], $databaseGallery);
 $partners = $pdo->query('SELECT * FROM mitra ORDER BY created_at DESC LIMIT 8')->fetchAll();
 $events = $pdo->query("SELECT * FROM agenda WHERE status='publikasi' AND tanggal_mulai >= NOW() ORDER BY tanggal_mulai ASC LIMIT 3")->fetchAll();
-$heroSlides = array_slice($gallery, 0, 5);
+$heroSlides = array_slice(array_merge(array_slice($raker['hero_photos'], 0, 2), $pkm['hero_photos'], $databaseGallery), 0, 5);
 $slidePlaceholders = [
     'TODO: unggah foto kegiatan resmi Fatayat NU PC Kabupaten Tangerang.',
     'TODO: tambahkan dokumentasi kegiatan organisasi yang telah diverifikasi.',
@@ -231,6 +234,26 @@ require __DIR__ . '/includes/navbar.php';
       <?php else: ?>
         <div class="content-box empty-state"><i class="bi bi-calendar2-event" aria-hidden="true"></i><h3>Belum ada agenda mendatang</h3><p>Informasi agenda akan diperbarui setelah jadwal resmi tersedia.</p></div>
       <?php endif; ?>
+      <article class="agenda-card agenda-card--archive">
+        <div class="agenda-date"><strong>28</strong><span>NOV</span></div>
+        <div class="agenda-details">
+          <div class="agenda-archive-label"><i class="bi bi-archive" aria-hidden="true"></i> Arsip kegiatan</div>
+          <h3><?= e($raker['title']) ?></h3>
+          <p><?= e($raker['description']) ?></p>
+          <div><span><i class="bi bi-calendar3" aria-hidden="true"></i> <?= e($raker['date_label']) ?></span><span><i class="bi bi-geo-alt" aria-hidden="true"></i> <?= e($raker['location']) ?></span></div>
+          <p class="agenda-source-note"><?= e($raker['disclosure']) ?> <a href="<?= e($raker['source_url']) ?>" target="_blank" rel="noopener noreferrer">Lihat sumber dokumentasi</a>.</p>
+        </div>
+      </article>
+      <article class="agenda-card agenda-card--archive">
+        <div class="agenda-date"><i class="bi bi-calendar2-question" aria-hidden="true"></i></div>
+        <div class="agenda-details">
+          <div class="agenda-archive-label"><i class="bi bi-archive" aria-hidden="true"></i> Arsip dokumentasi PKM</div>
+          <h3><?= e($pkm['title']) ?></h3>
+          <p><?= e($pkm['description']) ?></p>
+          <div><span><i class="bi bi-calendar3" aria-hidden="true"></i> <?= e($pkm['date_label']) ?></span><span><i class="bi bi-geo-alt" aria-hidden="true"></i> <?= e($pkm['location']) ?></span></div>
+          <p class="agenda-source-note">Sumber: <a href="<?= e($pkm['source_url']) ?>" target="_blank" rel="noopener noreferrer">folder foto PKM</a>.</p>
+        </div>
+      </article>
     </div>
   </section>
 

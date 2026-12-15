@@ -27,6 +27,7 @@ Segera ubah password administrator setelah instalasi. Password demo telah disimp
 - Isi identitas ketua, periode, foto, kontak, URL resmi, media sosial, logo, dan statistik melalui menu **Admin → Pengaturan Website** hanya setelah diverifikasi. Nilai kosong akan tampil sebagai TODO.
 - Agenda dapat dikelola melalui **Admin → Agenda**. Agenda hanya tampil di website setelah statusnya diubah menjadi **Publikasi**.
 - Logo dan foto harus berupa file lokal yang berizin; tidak ada logo, foto, tautan sosial, jumlah anggota, atau agenda resmi yang disediakan sebagai data contoh.
+- Dokumentasi Raker II PC Fatayat NU Kota Tangerang dan foto PKM Kecamatan Ciledug ditampilkan terpisah dan diberi atribusi pada Beranda, Galeri, dan arsip Agenda. Foto lokal berada di `assets/images/raker-kota-tangerang/` dan `assets/images/pkm-ciledug/`; datanya dikelola lewat `config/raker.php` dan `config/pkm.php`. Penyelenggara serta tanggal kegiatan PKM belum terkonfirmasi.
 
 ## Konfigurasi kanal donasi
 - `DONATION_URL_PUSAT` saat ini memakai `https://peduli.nu.or.id/` sesuai URL yang diberikan pengelola. Isi `DONATION_URL_PC` jika kanal PC resmi sudah dikonfirmasi; URL PC akan diprioritaskan.
