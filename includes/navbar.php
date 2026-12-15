@@ -29,7 +29,7 @@
             <li><a class="dropdown-item" href="<?= e(base_url('tentang-kami.php')) ?>">Profil Organisasi</a></li>
             <li><a class="dropdown-item" href="<?= e(base_url('tentang-kami.php#visi-misi')) ?>">Visi &amp; Misi</a></li>
             <li><a class="dropdown-item" href="<?= e(base_url('struktur-organisasi.php')) ?>">Struktur Organisasi</a></li>
-            <li><a class="dropdown-item" href="<?= e(base_url('struktur-pengurus')) ?>">Struktur Pengurus</a></li>
+            <li><a class="dropdown-item" href="<?= e(base_url('struktur-pengurus.php')) ?>">Struktur Pengurus</a></li>
           </ul>
         </li>
         <li class="nav-item donation-nav-item">

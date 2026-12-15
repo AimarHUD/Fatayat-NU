@@ -33,7 +33,11 @@ require __DIR__ . '/includes/navbar.php';
     <div class="gallery-grid">
       <?php foreach ($photos as $photo): ?>
         <figure class="gallery-item">
-          <?php if (local_asset_exists((string) $photo['foto'])): ?><img src="<?= e(base_url($photo['foto'])) ?>" alt="<?= e($photo['judul']) ?>" width="640" height="480" loading="lazy"><?php else: ?><span>TODO: file foto belum tersedia</span><?php endif; ?>
+          <?php if (local_asset_exists((string) $photo['foto'])): ?>
+            <a class="gallery-photo-link" href="<?= e(base_url($photo['foto'])) ?>" data-lightbox="<?= e(base_url($photo['foto'])) ?>" data-title="<?= e($photo['judul']) ?>" data-bs-toggle="modal" data-bs-target="#galleryModal" aria-label="Lihat foto: <?= e($photo['judul']) ?>">
+              <img src="<?= e(base_url($photo['foto'])) ?>" alt="<?= e($photo['judul']) ?>" width="640" height="480" loading="lazy">
+            </a>
+          <?php else: ?><span>TODO: file foto belum tersedia</span><?php endif; ?>
           <figcaption><?= e($photo['judul']) ?><?= !empty($photo['keterangan']) ? ' · ' . e($photo['keterangan']) : '' ?></figcaption>
         </figure>
       <?php endforeach; ?>
@@ -42,4 +46,17 @@ require __DIR__ . '/includes/navbar.php';
     <div class="content-box empty-state"><i class="bi bi-images" aria-hidden="true"></i><h3>Belum ada dokumentasi</h3><p>TODO: unggah foto kegiatan resmi dengan izin publikasi melalui dashboard administrator.</p></div>
   <?php endif; ?>
 </div></main>
+<div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="galleryModalTitle"></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img src="" alt="" class="img-fluid" style="max-height:75vh">
+      </div>
+    </div>
+  </div>
+</div>
 <?php require __DIR__ . '/includes/footer.php'; ?>

@@ -93,6 +93,35 @@ function tanggal_indonesia(string $date, bool $includeTime = false): string
     return $includeTime ? $formatted . ' · ' . date('H.i', $timestamp) : $formatted;
 }
 
+function tanggal_lengkap_indonesia(string $date): string
+{
+    $timestamp = strtotime($date);
+    if ($timestamp === false) {
+        return '';
+    }
+
+    $days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    return $days[(int) date('w', $timestamp)] . ', ' . tanggal_indonesia($date);
+}
+
+function agenda_tokoh_per_agenda(PDO $pdo, array $agendaIds): array
+{
+    $agendaIds = array_values(array_unique(array_filter(array_map('intval', $agendaIds), static fn (int $id): bool => $id > 0)));
+    if (!$agendaIds) {
+        return [];
+    }
+
+    $placeholders = implode(',', array_fill(0, count($agendaIds), '?'));
+    $statement = $pdo->prepare("SELECT * FROM agenda_tokoh WHERE agenda_id IN ({$placeholders}) ORDER BY agenda_id, urutan, id");
+    $statement->execute($agendaIds);
+
+    $speakers = [];
+    foreach ($statement->fetchAll() as $speaker) {
+        $speakers[(int) $speaker['agenda_id']][] = $speaker;
+    }
+    return $speakers;
+}
+
 function format_nomor_whatsapp(string $number): string
 {
     return preg_replace('/[^0-9]/', '', $number) ?? '';
@@ -129,4 +158,27 @@ function upload_image(array $file, string $folder): ?string
         throw new RuntimeException('Gagal menyimpan file gambar.');
     }
     return 'uploads/' . trim($folder, '/') . '/' . $filename;
+}
+
+function delete_uploaded_image(?string $path, string $folder): bool
+{
+    $normalized = str_replace('\\', '/', (string) $path);
+    $folder = trim(str_replace('\\', '/', $folder), '/');
+    if ($normalized === '' || !preg_match('#\A[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*\z#', $folder)) {
+        return true;
+    }
+
+    $prefix = 'uploads/' . $folder . '/';
+    if (!str_starts_with($normalized, $prefix)) {
+        return true;
+    }
+
+    $filename = substr($normalized, strlen($prefix));
+    if (!preg_match('/\A[a-f0-9]{24}\.(?:jpg|png|webp)\z/i', $filename)) {
+        return true;
+    }
+
+    $filePath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR
+        . str_replace('/', DIRECTORY_SEPARATOR, $folder) . DIRECTORY_SEPARATOR . $filename;
+    return !is_file($filePath) || unlink($filePath);
 }

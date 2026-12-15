@@ -78,13 +78,34 @@ CREATE TABLE galeri (
 CREATE TABLE agenda (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   judul VARCHAR(180) NOT NULL,
-  deskripsi TEXT,
-  lokasi VARCHAR(180),
-  tanggal_mulai DATETIME NOT NULL,
-  status ENUM('draft','publikasi') DEFAULT 'draft',
+  deskripsi TEXT NOT NULL,
+  location_type ENUM('online','offline') NOT NULL DEFAULT 'offline',
+  zoom_link VARCHAR(500),
+  zoom_meeting_id VARCHAR(100),
+  zoom_passcode VARCHAR(100),
+  venue_name VARCHAR(180),
+  address TEXT,
+  poster VARCHAR(255),
+  kategori ENUM('Ekonomi','Keagamaan','Sosial','Pendidikan','Kesehatan','Lainnya') NOT NULL DEFAULT 'Lainnya',
+  tanggal DATE NOT NULL,
+  jam_mulai TIME NOT NULL,
+  jam_selesai TIME,
+  registration_url VARCHAR(1000),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  INDEX idx_agenda_status_tanggal (status, tanggal_mulai)
+  INDEX idx_agenda_tanggal_mulai (tanggal, jam_mulai)
+) ENGINE=InnoDB;
+
+CREATE TABLE agenda_tokoh (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  agenda_id INT UNSIGNED NOT NULL,
+  nama VARCHAR(180) NOT NULL,
+  jabatan VARCHAR(180),
+  foto VARCHAR(255),
+  urutan SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_agenda_tokoh_agenda FOREIGN KEY (agenda_id) REFERENCES agenda(id) ON DELETE CASCADE,
+  INDEX idx_agenda_tokoh_agenda_urutan (agenda_id, urutan)
 ) ENGINE=InnoDB;
 
 CREATE TABLE pengajuan_kemitraan (

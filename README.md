@@ -24,8 +24,9 @@ Segera ubah password administrator setelah instalasi. Password demo telah disimp
 
 ## Pembaruan homepage dan agenda
 - Untuk instalasi lama, jalankan `database/migrations/001_homepage_refresh.sql` satu kali pada database yang sudah digunakan. Migrasi ini menambahkan tabel agenda dan menandai data contoh bawaan sebagai draft.
+- Untuk database lama saja, jalankan `database/migrations/004_agenda_management.sql` satu kali setelah migrasi sebelumnya. Migrasi ini mempertahankan tanggal, jam mulai, dan lokasi agenda lama, menetapkan tipe lokasinya sebagai offline, lalu menghapus kolom status lama. Kolom jam selesai dan link pendaftaran agenda lama dibiarkan kosong sampai dilengkapi melalui Admin → Agenda. Instalasi baru mendapatkan skema terbaru dari `database/database.sql` dan tidak perlu menjalankan migrasi 004.
 - Isi identitas ketua, periode, foto, kontak, URL resmi, media sosial, logo, dan statistik melalui menu **Admin → Pengaturan Website** hanya setelah diverifikasi. Nilai kosong akan tampil sebagai TODO.
-- Agenda dapat dikelola melalui **Admin → Agenda**. Agenda hanya tampil di website setelah statusnya diubah menjadi **Publikasi**.
+- Agenda dapat dikelola melalui **Admin → Agenda**. Agenda yang disimpan langsung tersedia di halaman publik; tidak ada lagi status draft/publikasi.
 - Logo dan foto harus berupa file lokal yang berizin; tidak ada logo, foto, tautan sosial, jumlah anggota, atau agenda resmi yang disediakan sebagai data contoh.
 - Dokumentasi Raker II PC Fatayat NU Kota Tangerang dan foto PKM Kecamatan Ciledug ditampilkan terpisah dan diberi atribusi pada Beranda, Galeri, dan arsip Agenda. Foto lokal berada di `assets/images/raker-kota-tangerang/` dan `assets/images/pkm-ciledug/`; datanya dikelola lewat `config/raker.php` dan `config/pkm.php`. Penyelenggara serta tanggal kegiatan PKM belum terkonfirmasi.
 

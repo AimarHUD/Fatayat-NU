@@ -139,7 +139,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-lightbox]').forEach(item => item.addEventListener('click', () => {
     const modal = document.getElementById('galleryModal');
     if (!modal) return;
-    modal.querySelector('img').src = item.dataset.lightbox;
+    const image = modal.querySelector('img');
+    image.src = item.dataset.lightbox;
+    image.alt = item.dataset.title || '';
     modal.querySelector('.modal-title').textContent = item.dataset.title || '';
   }));
 
