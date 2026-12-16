@@ -1,6 +1,10 @@
 <?php
 if (session_status() !== PHP_SESSION_ACTIVE) session_start();
-$logoAvailable = local_asset_exists((string) ($settings['logo_path'] ?? ''));
+$siteLogoPath = (string) ($settings['logo_path'] ?? '');
+if (!local_asset_exists($siteLogoPath)) {
+    $siteLogoPath = 'assets/images/logo-fatayat-nu.png';
+}
+$logoAvailable = local_asset_exists($siteLogoPath);
 ?>
 <!doctype html>
 <html lang="id">
@@ -18,10 +22,10 @@ $logoAvailable = local_asset_exists((string) ($settings['logo_path'] ?? ''));
   <link rel="canonical" href="<?= e(rtrim($settings['public_url'], '/') . '/' . ltrim((string) (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '/'), '/')) ?>">
   <?php endif; ?>
   <?php if ($logoAvailable && !empty($settings['public_url'])): ?>
-  <meta property="og:image" content="<?= e(rtrim($settings['public_url'] ?? '', '/') . base_url($settings['logo_path'])) ?>">
+  <meta property="og:image" content="<?= e(rtrim($settings['public_url'] ?? '', '/') . base_url($siteLogoPath)) ?>">
   <?php endif; ?>
   <?php if ($logoAvailable): ?>
-  <link rel="icon" href="<?= e(base_url($settings['logo_path'])) ?>">
+  <link rel="icon" href="<?= e(base_url($siteLogoPath)) ?>">
   <?php endif; ?>
   <?php
   $organizationSchema = [
@@ -33,7 +37,7 @@ $logoAvailable = local_asset_exists((string) ($settings['logo_path'] ?? ''));
       $organizationSchema['url'] = $settings['public_url'];
   }
   if ($logoAvailable && !empty($settings['public_url'])) {
-      $organizationSchema['logo'] = rtrim($settings['public_url'], '/') . base_url($settings['logo_path']);
+      $organizationSchema['logo'] = rtrim($settings['public_url'], '/') . base_url($siteLogoPath);
   }
   ?>
   <script type="application/ld+json"><?= json_encode($organizationSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>

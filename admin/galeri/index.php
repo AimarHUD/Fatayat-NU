@@ -76,6 +76,7 @@ require __DIR__ . '/../partials/header.php';
         </div>
       </form>
     </div>
+    <p class="text-secondary">Foto bawaan dari Raker/PKM juga dikelola di daftar ini. Menghapus entri akan menghilangkannya dari galeri publik dan galeri beranda, tetapi file sumber tetap dipakai pada bagian Agenda/slider.</p>
     <div class="row g-3">
       <?php foreach ($rows as $row): ?>
         <div class="col-sm-6 col-lg-3">
@@ -84,6 +85,7 @@ require __DIR__ . '/../partials/header.php';
             <div class="p-2">
               <strong class="d-block"><?= e($row['judul']) ?></strong>
               <small class="text-secondary"><?= e($row['keterangan']) ?></small>
+              <small class="d-block text-secondary"><?= str_starts_with((string) $row['foto'], 'assets/') ? 'Foto bawaan' : 'Unggahan admin' ?></small>
               <form method="post" class="mt-2" onsubmit="return confirm('Hapus foto?')">
                 <?= csrf_field() ?>
                 <button class="btn btn-sm btn-outline-danger" name="delete" value="<?= e((string) $row['id']) ?>">Hapus</button>

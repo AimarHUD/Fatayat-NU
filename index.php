@@ -9,8 +9,8 @@ $pkm = require __DIR__ . '/config/pkm.php';
 $pageTitle = 'Fatayat NU PC Kota Tangerang';
 $pageDescription = 'Informasi organisasi, berita, agenda, kegiatan, dan program pemberdayaan perempuan muda Fatayat NU PC Kota Tangerang.';
 $news = $pdo->query("SELECT b.*, k.nama kategori FROM berita b LEFT JOIN kategori_berita k ON k.id=b.kategori_id WHERE b.status='publikasi' ORDER BY b.created_at DESC LIMIT 3")->fetchAll();
-$databaseGallery = $pdo->query('SELECT * FROM galeri ORDER BY created_at DESC LIMIT 8')->fetchAll();
-$gallery = array_merge($raker['photos'], $pkm['photos'], $databaseGallery);
+$databaseGallery = $pdo->query('SELECT * FROM galeri ORDER BY created_at DESC, id DESC LIMIT 9')->fetchAll();
+$gallery = $databaseGallery;
 $partners = $pdo->query('SELECT * FROM mitra ORDER BY created_at DESC LIMIT 8')->fetchAll();
 $agendaColumns = $pdo->query('SHOW COLUMNS FROM agenda')->fetchAll(PDO::FETCH_COLUMN);
 $usesCurrentAgendaSchema = in_array('tanggal', $agendaColumns, true) && in_array('jam_mulai', $agendaColumns, true);
@@ -48,7 +48,14 @@ foreach ($boardRoster['bidang'] as $field) {
 foreach ($boardRoster['lembaga'] as $institution) {
     $rosterPeopleCount += 1 + count($institution['anggota']);
 }
-$heroSlides = array_slice(array_merge(array_slice($raker['hero_photos'], 0, 2), $pkm['hero_photos'], $databaseGallery), 0, 5);
+$curatedHeroPhotos = array_slice($raker['hero_photos'], 0, 2);
+$curatedHeroPhotos = array_merge($curatedHeroPhotos, $pkm['hero_photos']);
+$curatedPhotoPaths = array_column(array_merge($raker['photos'], $pkm['photos']), 'foto');
+$additionalHeroPhotos = array_values(array_filter(
+    $databaseGallery,
+    static fn (array $photo): bool => !in_array($photo['foto'], $curatedPhotoPaths, true)
+));
+$heroSlides = array_slice(array_merge($curatedHeroPhotos, $additionalHeroPhotos), 0, 5);
 $slidePlaceholders = [
     'TODO: unggah foto kegiatan resmi Fatayat NU PC Kota Tangerang.',
     'TODO: tambahkan dokumentasi kegiatan organisasi yang telah diverifikasi.',
@@ -338,7 +345,11 @@ require __DIR__ . '/includes/navbar.php';
         <div class="gallery-grid">
           <?php foreach ($gallery as $index => $photo): ?>
             <figure class="gallery-item" data-aos="zoom-in" data-aos-delay="<?= ($index % 4) * 60 ?>">
-              <?php if (local_asset_exists((string) $photo['foto'])): ?><img src="<?= e(base_url($photo['foto'])) ?>" alt="<?= e($photo['judul']) ?>" width="640" height="480" loading="lazy"><?php else: ?><span>TODO: foto dokumentasi tidak tersedia</span><?php endif; ?>
+              <?php if (local_asset_exists((string) $photo['foto'])): ?>
+                <a class="gallery-photo-link" href="<?= e(base_url($photo['foto'])) ?>" data-lightbox="<?= e(base_url($photo['foto'])) ?>" data-title="<?= e($photo['judul']) ?>" data-bs-toggle="modal" data-bs-target="#galleryModal" aria-label="Lihat foto: <?= e($photo['judul']) ?>">
+                  <img src="<?= e(base_url($photo['foto'])) ?>" alt="<?= e($photo['judul']) ?>" width="640" height="480" loading="lazy">
+                </a>
+              <?php else: ?><span>TODO: foto dokumentasi tidak tersedia</span><?php endif; ?>
               <figcaption><?= e($photo['judul']) ?></figcaption>
             </figure>
           <?php endforeach; ?>
@@ -367,4 +378,5 @@ require __DIR__ . '/includes/navbar.php';
     </div>
   </section>
 </main>
+<?php require __DIR__ . '/includes/gallery-modal.php'; ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>

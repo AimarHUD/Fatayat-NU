@@ -1,4 +1,4 @@
-<aside class="admin-sidebar"><a class="d-flex align-items-center gap-2 text-white mb-4" href="<?=e(base_url('admin/dashboard.php'))?>"><div class="brand-mark" style="width:42px;height:42px"><i class="bi bi-stars"></i></div><strong class="brand-name">Fatayat NU</strong></a><nav class="admin-nav">
+<aside class="admin-sidebar"><a class="d-flex align-items-center gap-2 text-white mb-4" href="<?=e(base_url('admin/dashboard.php'))?>"><img class="admin-sidebar-logo" src="<?=e(base_url('assets/images/logo-fatayat-nu.png'))?>" alt="" width="42" height="42"><strong class="brand-name">Fatayat NU</strong></a><nav class="admin-nav">
 <a href="<?=e(base_url('admin/dashboard.php'))?>"><i class="bi bi-speedometer2"></i> <span class="nav-label ms-2">Dashboard</span></a>
 <a href="<?=e(base_url('admin/berita/'))?>"><i class="bi bi-newspaper"></i> <span class="nav-label ms-2">Berita</span></a>
 <a href="<?=e(base_url('admin/agenda/'))?>"><i class="bi bi-calendar2-event"></i> <span class="nav-label ms-2">Agenda</span></a>

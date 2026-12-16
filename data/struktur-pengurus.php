@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// Isi foto dengan path lokal seperti assets/images/pengurus/nama-file.jpg setelah foto resmi tersedia.
+// Roster awal untuk migrasi; perubahan berikutnya dikelola di Admin -> Pengurus.
 return [
     'periode' => '2025 - 2030',
     'organisasi' => 'Pimpinan Cabang Fatayat Nahdlatul Ulama Kota Tangerang',

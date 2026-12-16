@@ -133,8 +133,10 @@ a{text-decoration:none}
 #main-content{scroll-margin-top:96px}
 .skip-link{position:fixed;top:8px;left:8px;z-index:10001;padding:12px 16px;border-radius:var(--radius-sm);background:#fff;color:var(--dark);font-weight:800;transform:translateY(-160%);transition:transform var(--motion-fast)}
 .skip-link:focus{transform:translateY(0)}
-.brand-logo{width:48px;height:48px;object-fit:contain}
+.brand-logo{width:48px;height:48px;object-fit:contain;border-radius:8px}
 .brand-logo-footer{background:rgba(255,255,255,.1);border-radius:var(--radius-sm);padding:4px}
+.admin-login-logo{display:block;width:92px;height:106px;object-fit:contain}
+.admin-sidebar-logo{display:block;flex:0 0 42px;width:42px;height:42px;object-fit:contain;border-radius:8px}
 .brand-mark-placeholder{font-size:10px;font-weight:800;letter-spacing:.04em}
 .hero{background:linear-gradient(125deg,#064329 0%,#075c35 56%,#087f46 100%)}
 .hero:before,.hero:after{display:none}
@@ -569,8 +571,9 @@ a{text-decoration:none}
 .structure-chair{max-width:310px;margin:0 auto}
 .structure-person-card{display:flex;min-width:0;flex-direction:column;align-items:center;outline-offset:4px;text-align:center}
 .structure-person-card:focus-visible,.structure-advisory-plaque:focus-visible{outline:3px solid #b38b27}
-.structure-person-photo{position:relative;z-index:1;display:grid;width:116px;height:116px;margin:0 auto -12px;place-items:center}
-.structure-person-photo img,.structure-avatar{display:grid;width:100%;height:100%;border:5px solid #fff;border-radius:50%;background:#dceee1;color:#075c35;object-fit:cover;box-shadow:0 8px 20px rgba(7,92,53,.15)}
+.structure-person-photo{position:relative;z-index:1;display:grid;width:116px;height:116px;margin:0 auto -12px;place-items:center;overflow:hidden;border:5px solid #fff;border-radius:50%;background:#dceee1;box-shadow:0 8px 20px rgba(7,92,53,.15);box-sizing:border-box}
+.structure-person-photo img{display:block;width:100%;height:100%;min-width:0;min-height:0;border-radius:inherit;object-fit:cover;object-position:center 30%}
+.structure-avatar{display:grid;width:100%;height:100%;place-items:center;color:#075c35}
 .structure-page [data-aos]{opacity:1!important;transform:none!important}
 .structure-avatar{place-items:center;font-size:38px;font-weight:800;letter-spacing:.04em}
 .structure-person-plaque{position:relative;display:flex;width:100%;min-height:88px;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:22px 14px 14px;border:1px solid rgba(255,255,255,.42);border-radius:12px 12px 22px 22px;background:#075c35;color:#fff;box-shadow:0 12px 26px rgba(7,92,53,.16)}
@@ -591,6 +594,11 @@ a{text-decoration:none}
 .structure-person-card--field .structure-person-plaque:after{border-color:rgba(38,59,33,.25)}
 .structure-person-card--field .structure-person-plaque strong{color:#314923}
 .structure-person-card--field .structure-person-plaque span{color:#24351f}
+.structure-person-card--member .structure-person-photo{width:70px;height:70px;margin-bottom:-8px}
+.structure-person-card--member .structure-avatar{font-size:24px}
+.structure-person-card--member .structure-person-plaque{min-height:66px;padding:17px 10px 10px}
+.structure-person-card--member .structure-person-plaque strong{font-size:10px}
+.structure-person-card--member .structure-person-plaque span{font-size:12px}
 .structure-chair-connector{height:30px}
 .structure-deputies{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-top:30px}
 .structure-deputies:before{position:absolute;top:0;right:12.5%;left:12.5%;height:2px;background:#58956b;content:""}
@@ -618,6 +626,7 @@ a{text-decoration:none}
 .structure-detail-content{padding:18px}
 .structure-highlight-label,.structure-list-heading{margin:0 0 12px;color:#314923;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .structure-detail-content>.structure-person-card{margin-bottom:20px}
+.structure-field-member-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .structure-member-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .structure-member-list li{position:relative;padding-left:14px;color:#304136;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
 .structure-member-list li:before{position:absolute;top:.62em;left:0;width:6px;height:6px;border-radius:50%;background:#087f46;content:""}
@@ -657,6 +666,7 @@ a{text-decoration:none}
   .structure-field-grid,.structure-institution-grid{grid-template-columns:1fr;gap:12px}
   .structure-detail-card>summary{min-height:66px;padding:14px 16px}
   .structure-detail-content{padding:16px}
+  .structure-field-member-grid{grid-template-columns:1fr}
   .structure-contact{margin-top:38px;padding:28px 8px}
   .structure-contact address{flex-direction:column;align-items:center;font-size:13px}
 }

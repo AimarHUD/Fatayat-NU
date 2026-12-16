@@ -20,7 +20,7 @@ $pageBanner = [
     'label_icon' => 'bi-image',
     'art_label' => 'Momen kebersamaan',
 ];
-$photos = array_merge($raker['photos'], $pkm['photos'], $pdo->query('SELECT * FROM galeri ORDER BY created_at DESC')->fetchAll());
+$photos = $pdo->query('SELECT * FROM galeri ORDER BY created_at DESC, id DESC')->fetchAll();
 require __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/navbar.php';
 ?>
@@ -46,17 +46,5 @@ require __DIR__ . '/includes/navbar.php';
     <div class="content-box empty-state"><i class="bi bi-images" aria-hidden="true"></i><h3>Belum ada dokumentasi</h3><p>TODO: unggah foto kegiatan resmi dengan izin publikasi melalui dashboard administrator.</p></div>
   <?php endif; ?>
 </div></main>
-<div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalTitle" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-xl">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 class="modal-title fs-5" id="galleryModalTitle"></h2>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-      </div>
-      <div class="modal-body text-center">
-        <img src="" alt="" class="img-fluid" style="max-height:75vh">
-      </div>
-    </div>
-  </div>
-</div>
+<?php require __DIR__ . '/includes/gallery-modal.php'; ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>

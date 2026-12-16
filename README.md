@@ -28,7 +28,7 @@ Segera ubah password administrator setelah instalasi. Password demo telah disimp
 - Isi identitas ketua, periode, foto, kontak, URL resmi, media sosial, logo, dan statistik melalui menu **Admin → Pengaturan Website** hanya setelah diverifikasi. Nilai kosong akan tampil sebagai TODO.
 - Agenda dapat dikelola melalui **Admin → Agenda**. Agenda yang disimpan langsung tersedia di halaman publik; tidak ada lagi status draft/publikasi.
 - Logo dan foto harus berupa file lokal yang berizin; tidak ada logo, foto, tautan sosial, jumlah anggota, atau agenda resmi yang disediakan sebagai data contoh.
-- Dokumentasi Raker II PC Fatayat NU Kota Tangerang dan foto PKM Kecamatan Ciledug ditampilkan terpisah dan diberi atribusi pada Beranda, Galeri, dan arsip Agenda. Foto lokal berada di `assets/images/raker-kota-tangerang/` dan `assets/images/pkm-ciledug/`; datanya dikelola lewat `config/raker.php` dan `config/pkm.php`. Penyelenggara serta tanggal kegiatan PKM belum terkonfirmasi.
+- Setelah mengimpor database, pilih database `fatayat_nu_tangerang` di phpMyAdmin, lalu impor `database/migrations/005_structure_management.sql` dan `database/migrations/006_gallery_management.sql`. Keduanya berupa SQL untuk phpMyAdmin; 005 menyiapkan kategori dan roster, sedangkan 006 memasukkan enam foto Raker II dan tiga foto PKM ke **Admin → Galeri**. Daftar galeri publik dan galeri beranda mengikuti entri backend. Menghapus foto bawaan menghapusnya dari daftar galeri, tetapi file sumber tetap ada untuk bagian Agenda/slider. Data kurasi Agenda/slider tetap di `config/raker.php` dan `config/pkm.php`; penyelenggara serta tanggal kegiatan PKM belum terkonfirmasi.
 
 ## Donasi
 - Informasi rekening donasi dikelola di `config/donation-account.php`.
@@ -36,8 +36,9 @@ Segera ubah password administrator setelah instalasi. Password demo telah disimp
 
 ## Struktur Pengurus
 - Halaman struktur pengurus tersedia di `/struktur-pengurus`.
-- Data jabatan, pengurus, dan kontak dikelola di `data/struktur-pengurus.php`.
-- Letakkan foto pengurus resmi di `assets/images/pengurus/`, lalu isi path lokal pada field `foto` di file data. Foto kosong otomatis menampilkan avatar.
+- Migrasi `005_structure_management.sql` juga memastikan kolom kategori/kelompok tersedia dan memasukkan roster awal ke tabel `pengurus`; data tambahan lama serta foto yang sudah tersimpan tetap dipertahankan.
+- Data pengurus dan foto selanjutnya dikelola melalui **Admin → Pengurus**. Pilih kategori dan kelompok (untuk Bidang/Lembaga), lalu unggah foto JPG, PNG, atau WebP berukuran maksimal 3 MB. Foto akan tampil di frame bundar pada halaman struktur; tanpa foto, avatar inisial tetap digunakan.
+- `data/struktur-pengurus.php` menjadi sumber roster awal untuk migrasi. Informasi periode, nama organisasi, dan kontak halaman masih dikelola di file tersebut.
 
 ## Struktur penting
 - `index.php` dan halaman publik

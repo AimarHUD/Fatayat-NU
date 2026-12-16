@@ -5,11 +5,33 @@ require __DIR__ . '/includes/functions.php';
 
 $settings = settings($pdo);
 $board = require __DIR__ . '/data/struktur-pengurus.php';
+$members = $pdo->query('SELECT * FROM pengurus ORDER BY kategori, urutan, id')->fetchAll();
+$people = [];
+foreach ($members as $member) {
+    if ($member['kategori'] === 'ketua'
+        && $member['nama'] === 'Frida Amarilis, S.H.I.'
+        && !local_asset_exists((string) ($member['foto'] ?? ''))
+        && local_asset_exists('assets/images/ketua-frida-amarilis.png')
+    ) {
+        $member['foto'] = 'assets/images/ketua-frida-amarilis.png';
+    }
+    $people[$member['kategori']][] = $member;
+}
+$groupMembers = static function (array $records): array {
+    $groups = [];
+    foreach ($records as $record) {
+        $groups[$record['kelompok']][] = $record;
+    }
+
+    return $groups;
+};
+$fieldGroups = $groupMembers($people['bidang'] ?? []);
+$institutionGroups = $groupMembers($people['lembaga'] ?? []);
 $pageTitle = 'Susunan Kepengurusan | ' . $settings['nama_organisasi'];
 $pageDescription = 'Susunan Kepengurusan ' . $board['organisasi'] . ' periode 2025–2030.';
 $activePage = 'struktur-pengurus';
 $periodLabel = str_replace(' - ', '–', $board['periode']);
-$logoPath = 'assets/images/logo.svg';
+$logoPath = 'assets/images/logo-fatayat-nu.png';
 
 require __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/navbar.php';
@@ -36,16 +58,16 @@ require __DIR__ . '/includes/navbar.php';
       <section class="structure-council-group" aria-labelledby="structure-advisors-title" data-aos="fade-up">
         <h2 id="structure-advisors-title">Penasehat</h2>
         <div class="structure-advisory-plaques">
-          <?php foreach ($board['penasehat'] as $office): ?>
-            <article class="structure-advisory-plaque" tabindex="0"><?= e($office) ?></article>
+          <?php foreach ($people['penasehat'] ?? [] as $person): ?>
+            <article class="structure-advisory-plaque" tabindex="0"><?= e($person['nama']) ?></article>
           <?php endforeach; ?>
         </div>
       </section>
       <section class="structure-council-group" aria-labelledby="structure-pembina-title" data-aos="fade-up">
         <h2 id="structure-pembina-title">Dewan Pembina</h2>
         <div class="structure-council-people">
-          <?php foreach ($board['dewanPembina'] as $person): ?>
-            <?php $pengurusCard = ['jabatan' => 'Dewan Pembina', 'nama' => $person['nama'], 'foto' => $person['foto'] ?? '', 'warna' => 'support']; ?>
+          <?php foreach ($people['dewan_pembina'] ?? [] as $person): ?>
+            <?php $pengurusCard = $person + ['warna' => 'support']; ?>
             <?php require __DIR__ . '/includes/struktur-pengurus-card.php'; ?>
           <?php endforeach; ?>
         </div>
@@ -53,8 +75,8 @@ require __DIR__ . '/includes/navbar.php';
       <section class="structure-council-group" aria-labelledby="structure-honor-title" data-aos="fade-up">
         <h2 id="structure-honor-title">Dewan Kehormatan</h2>
         <div class="structure-council-people">
-          <?php foreach ($board['dewanKehormatan'] as $person): ?>
-            <?php $pengurusCard = ['jabatan' => 'Dewan Kehormatan', 'nama' => $person['nama'], 'foto' => $person['foto'] ?? '', 'warna' => 'support']; ?>
+          <?php foreach ($people['dewan_kehormatan'] ?? [] as $person): ?>
+            <?php $pengurusCard = $person + ['warna' => 'support']; ?>
             <?php require __DIR__ . '/includes/struktur-pengurus-card.php'; ?>
           <?php endforeach; ?>
         </div>
@@ -64,14 +86,16 @@ require __DIR__ . '/includes/navbar.php';
     <div class="structure-main-connector" aria-hidden="true"></div>
     <section class="structure-chair" aria-labelledby="structure-chair-title" data-aos="fade-up">
       <h2 class="visually-hidden" id="structure-chair-title">Ketua</h2>
-      <?php $pengurusCard = $board['pimpinanHarian']['ketua'] + ['warna' => 'chair', 'ukuran' => 'featured']; ?>
-      <?php require __DIR__ . '/includes/struktur-pengurus-card.php'; ?>
+      <?php if (!empty($people['ketua'])): ?>
+        <?php $pengurusCard = $people['ketua'][0] + ['warna' => 'chair', 'ukuran' => 'featured']; ?>
+        <?php require __DIR__ . '/includes/struktur-pengurus-card.php'; ?>
+      <?php endif; ?>
     </section>
 
     <div class="structure-chair-connector" aria-hidden="true"></div>
     <section class="structure-deputies" aria-labelledby="structure-deputies-title">
       <h2 class="visually-hidden" id="structure-deputies-title">Wakil Ketua</h2>
-      <?php foreach ($board['pimpinanHarian']['wakilKetua'] as $person): ?>
+      <?php foreach ($people['wakil_ketua'] ?? [] as $person): ?>
         <div class="structure-deputy" data-aos="fade-up">
           <?php $pengurusCard = $person + ['warna' => 'leadership']; ?>
           <?php require __DIR__ . '/includes/struktur-pengurus-card.php'; ?>
@@ -84,7 +108,7 @@ require __DIR__ . '/includes/navbar.php';
       <section class="structure-officer-group" aria-labelledby="structure-secretary-title" data-aos="fade-up">
         <h2 id="structure-secretary-title">Sekretaris</h2>
         <div class="structure-officer-list">
-          <?php foreach ($board['pimpinanHarian']['sekretaris'] as $person): ?>
+          <?php foreach ($people['sekretaris'] ?? [] as $person): ?>
             <?php $pengurusCard = $person + ['warna' => 'leadership']; ?>
             <?php require __DIR__ . '/includes/struktur-pengurus-card.php'; ?>
           <?php endforeach; ?>
@@ -93,7 +117,7 @@ require __DIR__ . '/includes/navbar.php';
       <section class="structure-officer-group" aria-labelledby="structure-treasurer-title" data-aos="fade-up">
         <h2 id="structure-treasurer-title">Bendahara</h2>
         <div class="structure-officer-list">
-          <?php foreach ($board['pimpinanHarian']['bendahara'] as $person): ?>
+          <?php foreach ($people['bendahara'] ?? [] as $person): ?>
             <?php $pengurusCard = $person + ['warna' => 'leadership']; ?>
             <?php require __DIR__ . '/includes/struktur-pengurus-card.php'; ?>
           <?php endforeach; ?>
@@ -108,17 +132,38 @@ require __DIR__ . '/includes/navbar.php';
         <h2 id="structure-fields-title">Bidang</h2>
       </div>
       <div class="structure-field-grid">
-        <?php foreach ($board['bidang'] as $index => $field): ?>
+        <?php foreach ($fieldGroups as $fieldPeople): ?>
+          <?php
+            $fieldName = (string) ($fieldPeople[0]['kelompok'] ?? '');
+            $coordinator = null;
+            foreach ($fieldPeople as $fieldPerson) {
+                if ($fieldPerson['jabatan'] === 'Koordinator') {
+                    $coordinator = $fieldPerson;
+                    break;
+                }
+            }
+            $fieldMembers = array_values(array_filter(
+                $fieldPeople,
+                static fn (array $fieldPerson): bool => $fieldPerson['jabatan'] !== 'Koordinator'
+            ));
+          ?>
           <details class="structure-detail-card structure-field-card" data-board-accordion open data-aos="fade-up">
-            <summary><span><?= e($field['nama']) ?></span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+            <summary><span><?= e($fieldName) ?></span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
             <div class="structure-detail-content">
-              <h3 class="structure-highlight-label">Koordinator</h3>
-              <?php $pengurusCard = ['jabatan' => 'Koordinator', 'nama' => $field['koordinator']['nama'], 'foto' => $field['koordinator']['foto'] ?? '', 'warna' => 'field']; ?>
-              <?php require __DIR__ . '/includes/struktur-pengurus-card.php'; ?>
-              <h3 class="structure-list-heading">Anggota</h3>
-              <ul class="structure-member-list">
-                <?php foreach ($field['anggota'] as $member): ?><li><?= e($member) ?></li><?php endforeach; ?>
-              </ul>
+              <?php if ($coordinator): ?>
+                <h3 class="structure-highlight-label"><?= e($coordinator['jabatan']) ?></h3>
+                <?php $pengurusCard = $coordinator + ['warna' => 'field']; ?>
+                <?php require __DIR__ . '/includes/struktur-pengurus-card.php'; ?>
+              <?php endif; ?>
+              <?php if ($fieldMembers): ?>
+                <h3 class="structure-list-heading">Anggota</h3>
+                <div class="structure-field-member-grid">
+                  <?php foreach ($fieldMembers as $member): ?>
+                    <?php $pengurusCard = $member + ['warna' => 'field', 'ukuran' => 'member']; ?>
+                    <?php require __DIR__ . '/includes/struktur-pengurus-card.php'; ?>
+                  <?php endforeach; ?>
+                </div>
+              <?php endif; ?>
             </div>
           </details>
         <?php endforeach; ?>
@@ -132,23 +177,56 @@ require __DIR__ . '/includes/navbar.php';
         <h2 id="structure-institutions-title">Lembaga-Lembaga</h2>
       </div>
       <div class="structure-institution-grid">
-        <?php foreach ($board['lembaga'] as $institution): ?>
+        <?php foreach ($institutionGroups as $institutionPeople): ?>
+          <?php
+            $institutionName = (string) ($institutionPeople[0]['kelompok'] ?? '');
+            $institutionChair = null;
+            foreach ($institutionPeople as $institutionPerson) {
+                if ($institutionPerson['jabatan'] === 'Ketua') {
+                    $institutionChair = $institutionPerson;
+                    break;
+                }
+            }
+            $institutionMembers = array_values(array_filter(
+                $institutionPeople,
+                static fn (array $institutionPerson): bool => $institutionPerson['jabatan'] !== 'Ketua'
+            ));
+          ?>
           <details class="structure-detail-card structure-institution-card" data-board-accordion open data-aos="fade-up">
-            <summary><span><?= e($institution['nama']) ?></span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+            <summary><span><?= e($institutionName) ?></span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
             <div class="structure-detail-content">
-              <h3 class="structure-highlight-label">Ketua</h3>
-              <?php $pengurusCard = ['jabatan' => 'Ketua', 'nama' => $institution['ketua']['nama'], 'foto' => $institution['ketua']['foto'] ?? '', 'warna' => 'field']; ?>
-              <?php require __DIR__ . '/includes/struktur-pengurus-card.php'; ?>
-              <ul class="structure-institution-members">
-                <?php foreach ($institution['anggota'] as $member): ?>
-                  <li><span><?= e($member['jabatan']) ?></span><strong><?= e($member['nama']) ?></strong></li>
-                <?php endforeach; ?>
-              </ul>
+              <?php if ($institutionChair): ?>
+                <h3 class="structure-highlight-label"><?= e($institutionChair['jabatan']) ?></h3>
+                <?php $pengurusCard = $institutionChair + ['warna' => 'field']; ?>
+                <?php require __DIR__ . '/includes/struktur-pengurus-card.php'; ?>
+              <?php endif; ?>
+              <?php if ($institutionMembers): ?>
+                <div class="structure-field-member-grid">
+                  <?php foreach ($institutionMembers as $member): ?>
+                    <?php $pengurusCard = $member + ['warna' => 'field', 'ukuran' => 'member']; ?>
+                    <?php require __DIR__ . '/includes/struktur-pengurus-card.php'; ?>
+                  <?php endforeach; ?>
+                </div>
+              <?php endif; ?>
             </div>
           </details>
         <?php endforeach; ?>
       </div>
     </section>
+
+    <?php if (!empty($people['lainnya'])): ?>
+      <section class="structure-section" aria-labelledby="structure-other-title">
+        <div class="structure-section-heading">
+          <h2 id="structure-other-title">Pengurus Lainnya</h2>
+        </div>
+        <div class="structure-officer-list">
+          <?php foreach ($people['lainnya'] as $person): ?>
+            <?php $pengurusCard = $person + ['warna' => 'leadership']; ?>
+            <?php require __DIR__ . '/includes/struktur-pengurus-card.php'; ?>
+          <?php endforeach; ?>
+        </div>
+      </section>
+    <?php endif; ?>
 
     <footer class="structure-contact" aria-labelledby="structure-contact-title">
       <div class="structure-section-ornament" aria-hidden="true"><span></span><i class="bi bi-stars"></i><span></span></div>

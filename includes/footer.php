@@ -3,8 +3,8 @@
     <div class="row g-4">
       <div class="col-lg-4">
         <div class="d-flex align-items-center gap-3 mb-3">
-          <?php if (local_asset_exists((string) ($settings['logo_path'] ?? ''))): ?>
-          <img class="brand-logo brand-logo-footer" src="<?= e(base_url($settings['logo_path'])) ?>" alt="Logo <?= e($settings['nama_organisasi'] ?? 'Fatayat NU') ?>" width="48" height="48">
+          <?php if (local_asset_exists((string) ($siteLogoPath ?? ''))): ?>
+          <img class="brand-logo brand-logo-footer" src="<?= e(base_url($siteLogoPath)) ?>" alt="Logo <?= e($settings['nama_organisasi'] ?? 'Fatayat NU') ?>" width="48" height="48">
           <?php else: ?>
           <span class="brand-mark brand-mark-light brand-mark-placeholder" aria-hidden="true"><i class="bi bi-stars"></i></span>
           <?php endif; ?>

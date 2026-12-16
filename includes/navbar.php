@@ -1,8 +1,8 @@
 <nav class="navbar navbar-expand-xl fixed-top site-navbar" id="mainNavbar">
   <div class="container">
     <a class="navbar-brand d-flex align-items-center gap-2" href="<?= e(base_url('index.php')) ?>">
-      <?php if (local_asset_exists((string) ($settings['logo_path'] ?? ''))): ?>
-        <img class="brand-logo" src="<?= e(base_url($settings['logo_path'])) ?>" alt="Logo <?= e($settings['nama_organisasi'] ?? 'Fatayat NU') ?>" width="48" height="48">
+      <?php if (local_asset_exists((string) ($siteLogoPath ?? ''))): ?>
+        <img class="brand-logo" src="<?= e(base_url($siteLogoPath)) ?>" alt="Logo <?= e($settings['nama_organisasi'] ?? 'Fatayat NU') ?>" width="48" height="48">
       <?php else: ?>
         <span class="brand-mark brand-mark-placeholder" aria-hidden="true"><i class="bi bi-stars"></i></span>
       <?php endif; ?>
