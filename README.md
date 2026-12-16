@@ -40,6 +40,12 @@ Segera ubah password administrator setelah instalasi. Password demo telah disimp
 - Data pengurus dan foto selanjutnya dikelola melalui **Admin → Pengurus**. Pilih kategori dan kelompok (untuk Bidang/Lembaga), lalu unggah foto JPG, PNG, atau WebP berukuran maksimal 3 MB. Foto akan tampil di frame bundar pada halaman struktur; tanpa foto, avatar inisial tetap digunakan.
 - `data/struktur-pengurus.php` menjadi sumber roster awal untuk migrasi. Informasi periode, nama organisasi, dan kontak halaman masih dikelola di file tersebut.
 
+## Halaman Mitra
+- Instalasi baru mendapatkan kolom halaman mitra, item berulang, dan empat draf mitra dari `database/database.sql`.
+- Untuk instalasi lama, pilih database situs di phpMyAdmin lalu impor `database/migrations/007_partner_pages.sql` satu kali. Migrasi menambah kolom dan tabel tanpa menghapus data lama; slug empat mitra yang sudah ada akan dipakai kembali. Jangan jalankan migrasi ini pada database instalasi baru yang sudah memakai skema terbaru dari `database/database.sql`.
+- Halaman detail menggunakan `/mitra-detail.php?slug=ihf` (juga `lkp3a`, `fordaf`, dan `koperasi-yasmin`). Konten, urutan, status aktif, logo, dan item halaman dapat dikelola melalui **Admin → Kemitraan → Edit Halaman**.
+- Draf awal mengikuti materi contoh Kota Bandung dengan identitas wilayah disesuaikan ke PC Kota Tangerang. Angka pencapaian, tahun, identitas pengurus, kontak, alamat, dan nama instansi kerja sama sengaja dibiarkan kosong untuk diverifikasi sebelum diterbitkan.
+
 ## Struktur penting
 - `index.php` dan halaman publik
 - `admin/` dashboard dan fungsi manajemen

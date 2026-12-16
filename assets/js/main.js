@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('.navbar-nav .nav-link, .navbar-nav .dropdown-item').forEach(link => {
     const url = new URL(link.href, window.location.href);
-    if (url.pathname === window.location.pathname && url.hash === window.location.hash) {
+    if (url.pathname === window.location.pathname && url.search === window.location.search && url.hash === window.location.hash) {
       link.classList.add('active');
       link.closest('.dropdown')?.querySelector('.dropdown-toggle')?.classList.add('active');
     }

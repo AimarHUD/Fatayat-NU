@@ -22,7 +22,21 @@
         <li class="nav-item"><a class="nav-link" href="<?= e(base_url('agenda.php')) ?>">Agenda</a></li>
         <li class="nav-item"><a class="nav-link" href="<?= e(base_url('galeri.php')) ?>">Galeri</a></li>
         <li class="nav-item"><a class="nav-link" href="<?= e(base_url('koperasi.php')) ?>">Koperasi</a></li>
-        <li class="nav-item"><a class="nav-link" href="<?= e(base_url('kemitraan.php')) ?>">Kemitraan</a></li>
+        <?php
+        $partnerLinks = $pdo->query("SELECT nama, slug FROM mitra WHERE aktif = 1 AND slug IS NOT NULL AND slug <> '' ORDER BY urutan, id")->fetchAll();
+        $partnershipActive = in_array($activePage ?? '', ['kemitraan', 'mitra-detail'], true);
+        ?>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle<?= $partnershipActive ? ' active' : '' ?>" href="<?= e(base_url('kemitraan.php')) ?>" role="button" data-bs-toggle="dropdown" aria-expanded="false"<?= $partnershipActive ? ' aria-current="page"' : '' ?>>Kemitraan</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item<?= ($activePage ?? '') === 'kemitraan' ? ' active' : '' ?>" href="<?= e(base_url('kemitraan.php')) ?>"<?= ($activePage ?? '') === 'kemitraan' ? ' aria-current="page"' : '' ?>>Semua Mitra &amp; Pengajuan</a></li>
+            <?php foreach ($partnerLinks as $partnerLink): ?>
+              <?php $partnerLinkActive = ($activePartnerSlug ?? '') === $partnerLink['slug']; ?>
+              <?php $partnerLinkLabel = ['ihf' => 'IHF', 'lkp3a' => 'LKP3A', 'fordaf' => 'FORDAF'][$partnerLink['slug']] ?? $partnerLink['nama']; ?>
+              <li><a class="dropdown-item<?= $partnerLinkActive ? ' active' : '' ?>" href="<?= e(base_url('mitra-detail.php?slug=' . rawurlencode($partnerLink['slug']))) ?>"<?= $partnerLinkActive ? ' aria-current="page"' : '' ?>><?= e($partnerLinkLabel) ?></a></li>
+            <?php endforeach; ?>
+          </ul>
+        </li>
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle<?= ($activePage ?? '') === 'struktur-pengurus' ? ' active' : '' ?>" href="<?= e(base_url('tentang-kami.php')) ?>" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang Kami</a>
           <ul class="dropdown-menu">
