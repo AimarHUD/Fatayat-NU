@@ -34,5 +34,9 @@ if (!filter_var($registrationUrl, FILTER_VALIDATE_URL)
       <p class="agenda-public-description"><?= e($event['deskripsi']) ?></p>
     </div>
   </a>
-  <a class="agenda-register-button" href="<?= e($registrationUrl) ?>" target="_blank" rel="noopener noreferrer">Daftar Sekarang</a>
+  <?php if (!empty($agendaCardIsArchive)): ?>
+    <a class="agenda-register-button" href="<?= e(base_url('detail-agenda.php?id=' . (int) $event['id'])) ?>">Lihat Detail Agenda</a>
+  <?php else: ?>
+    <a class="agenda-register-button" href="<?= e($registrationUrl) ?>" target="_blank" rel="noopener noreferrer">Daftar Sekarang</a>
+  <?php endif; ?>
 </article>

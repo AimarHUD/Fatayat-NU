@@ -15,11 +15,20 @@ $partners = $pdo->query('SELECT * FROM mitra ORDER BY created_at DESC LIMIT 8')-
 $agendaColumns = $pdo->query('SHOW COLUMNS FROM agenda')->fetchAll(PDO::FETCH_COLUMN);
 $usesCurrentAgendaSchema = in_array('tanggal', $agendaColumns, true) && in_array('jam_mulai', $agendaColumns, true);
 $usesLegacyAgendaSchema = in_array('tanggal_mulai', $agendaColumns, true) && in_array('status', $agendaColumns, true);
+$showingPastAgenda = false;
 if ($usesCurrentAgendaSchema) {
     $events = $pdo->query('SELECT * FROM agenda WHERE tanggal >= CURDATE() ORDER BY tanggal ASC, jam_mulai ASC LIMIT 3')->fetchAll();
+    if (!$events) {
+        $events = $pdo->query('SELECT * FROM agenda ORDER BY created_at DESC, tanggal DESC LIMIT 3')->fetchAll();
+        $showingPastAgenda = (bool) $events;
+    }
     $agendaSpeakers = agenda_tokoh_per_agenda($pdo, array_column($events, 'id'));
 } elseif ($usesLegacyAgendaSchema) {
     $events = $pdo->query("SELECT * FROM agenda WHERE status='publikasi' AND tanggal_mulai >= NOW() ORDER BY tanggal_mulai ASC LIMIT 3")->fetchAll();
+    if (!$events) {
+        $events = $pdo->query("SELECT * FROM agenda WHERE status='publikasi' ORDER BY tanggal_mulai DESC LIMIT 3")->fetchAll();
+        $showingPastAgenda = (bool) $events;
+    }
     $agendaSpeakers = [];
 } else {
     throw new RuntimeException('Tabel agenda tidak memiliki kolom tanggal yang didukung.');
@@ -244,7 +253,7 @@ require __DIR__ . '/includes/navbar.php';
   <section class="section section-soft" id="agenda" aria-labelledby="agenda-title">
     <div class="container">
       <div class="section-topline">
-        <div><div class="section-kicker">Agenda</div><h2 class="section-title" id="agenda-title">Kegiatan Mendatang</h2></div>
+        <div><div class="section-kicker">Agenda</div><h2 class="section-title" id="agenda-title"><?= $showingPastAgenda ? 'Agenda Terbaru' : 'Kegiatan Mendatang' ?></h2></div>
         <a href="<?= e(base_url('agenda.php')) ?>" class="btn btn-outline-success">Semua Agenda <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
       </div>
       <?php if ($events): ?>
@@ -260,12 +269,13 @@ require __DIR__ . '/includes/navbar.php';
         <?php else: ?>
           <div class="agenda-card-grid agenda-card-grid--home">
             <?php foreach ($events as $event): ?>
+              <?php $agendaCardIsArchive = $showingPastAgenda; ?>
               <?php require __DIR__ . '/includes/agenda-card.php'; ?>
             <?php endforeach; ?>
           </div>
         <?php endif; ?>
       <?php else: ?>
-        <div class="content-box empty-state"><i class="bi bi-calendar2-event" aria-hidden="true"></i><h3>Belum ada agenda mendatang</h3><p>Informasi agenda akan diperbarui setelah jadwal resmi tersedia.</p></div>
+        <div class="content-box empty-state"><i class="bi bi-calendar2-event" aria-hidden="true"></i><h3>Belum ada agenda</h3><p>Informasi agenda akan diperbarui setelah jadwal resmi tersedia.</p></div>
       <?php endif; ?>
     </div>
   </section>
