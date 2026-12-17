@@ -59,7 +59,20 @@ require __DIR__ . '/includes/navbar.php';
         <h2 id="structure-advisors-title">Penasehat</h2>
         <div class="structure-advisory-plaques">
           <?php foreach ($people['penasehat'] ?? [] as $person): ?>
-            <article class="structure-advisory-plaque" tabindex="0"><?= e($person['nama']) ?></article>
+            <article class="structure-person-card structure-person-card--support structure-advisory-card" tabindex="0">
+              <figure class="structure-person-photo">
+              <?php if (!empty($person['foto']) && local_asset_exists((string) $person['foto'])): ?>
+                  <img src="<?= e(base_url($person['foto'])) ?>" alt="Foto <?= e($person['nama']) ?>" width="100" height="100" loading="lazy">
+                <?php else: ?>
+                  <span class="structure-avatar" role="img" aria-label="Foto belum tersedia untuk <?= e($person['nama']) ?>">
+                    <i class="bi bi-person-fill" aria-hidden="true"></i>
+                  </span>
+              <?php endif; ?>
+              </figure>
+              <div class="structure-person-plaque">
+                <span><?= e($person['nama']) ?></span>
+              </div>
+            </article>
           <?php endforeach; ?>
         </div>
       </section>

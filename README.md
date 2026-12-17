@@ -29,6 +29,7 @@ Segera ubah password administrator setelah instalasi. Password demo telah disimp
 - Agenda dapat dikelola melalui **Admin → Agenda**. Agenda yang disimpan langsung tersedia di halaman publik; tidak ada lagi status draft/publikasi.
 - Logo dan foto harus berupa file lokal yang berizin; tidak ada logo, foto, tautan sosial, jumlah anggota, atau agenda resmi yang disediakan sebagai data contoh.
 - Setelah mengimpor database, pilih database `fatayat_nu_tangerang` di phpMyAdmin, lalu impor `database/migrations/005_structure_management.sql` dan `database/migrations/006_gallery_management.sql`. Keduanya berupa SQL untuk phpMyAdmin; 005 menyiapkan kategori dan roster, sedangkan 006 memasukkan enam foto Raker II dan tiga foto PKM ke **Admin → Galeri**. Daftar galeri publik dan galeri beranda mengikuti entri backend. Menghapus foto bawaan menghapusnya dari daftar galeri, tetapi file sumber tetap ada untuk bagian Agenda/slider. Data kurasi Agenda/slider tetap di `config/raker.php` dan `config/pkm.php`; penyelenggara serta tanggal kegiatan PKM belum terkonfirmasi.
+- Instalasi lama perlu menjalankan `database/migrations/008_background_music_playlist.sql` satu kali. Musik latar dan urutannya kemudian dikelola di **Admin → Musik Latar**; format MP3, M4A, MP4, OGG, WAV, dan WebM didukung hingga 50 MB. Playlist diputar berurutan dan dapat diulang melalui kontrol di situs.
 
 ## Donasi
 - Informasi rekening donasi dikelola di `config/donation-account.php`.

@@ -7,11 +7,13 @@ require_login();
 
 $success = '';
 $error = '';
+$settings = settings($pdo);
 $allowed = [
     'nama_organisasi', 'public_url', 'logo_path', 'alamat', 'email', 'whatsapp',
     'instagram', 'facebook', 'youtube', 'tiktok', 'ketua_nama', 'ketua_jabatan',
     'ketua_periode', 'ketua_foto', 'ketua_sambutan', 'tentang_singkat',
     'statistik_pac', 'statistik_ranting', 'statistik_anggota', 'statistik_kegiatan',
+    'profil_kicker', 'profil_deskripsi', 'profil_detail', 'visi_organisasi', 'misi_organisasi',
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -48,18 +50,58 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $error = 'Statistik hanya boleh diisi angka terverifikasi atau dikosongkan.';
             }
         }
-
         if ($error === '') {
-            $statement = $pdo->prepare('INSERT INTO pengaturan_website(setting_key,setting_value) VALUES(?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)');
-            foreach ($values as $key => $value) {
-                $statement->execute([$key, $value]);
+            $profilePhoto = null;
+            try {
+                if (!empty($_FILES['profil_foto']['name'])) {
+                    $profilePhoto = upload_image($_FILES['profil_foto'], 'profil');
+                    if ($profilePhoto === null) {
+                        throw new RuntimeException('Gagal menerima foto profil organisasi.');
+                    }
+                }
+
+                $pdo->beginTransaction();
+                $statement = $pdo->prepare('INSERT INTO pengaturan_website(setting_key,setting_value) VALUES(?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)');
+                foreach ($values as $key => $value) {
+                    $statement->execute([$key, $value]);
+                }
+                if ($profilePhoto !== null) {
+                    $statement->execute(['profil_foto', $profilePhoto]);
+                }
+                $pdo->commit();
+
+                $cleanupFailed = false;
+                if ($profilePhoto !== null && !empty($settings['profil_foto'])) {
+                    $cleanupFailed = !delete_uploaded_image((string) $settings['profil_foto'], 'profil');
+                }
+                if ($cleanupFailed) {
+                    $error = 'Pengaturan tersimpan, tetapi file lama gagal dihapus.';
+                } else {
+                    $success = 'Pengaturan berhasil disimpan.';
+                }
+            } catch (PDOException $exception) {
+                if ($pdo->inTransaction()) {
+                    $pdo->rollBack();
+                }
+                if ($profilePhoto !== null) {
+                    delete_uploaded_image($profilePhoto, 'profil');
+                }
+                throw $exception;
+            } catch (RuntimeException $exception) {
+                if ($pdo->inTransaction()) {
+                    $pdo->rollBack();
+                }
+                if ($profilePhoto !== null) {
+                    delete_uploaded_image($profilePhoto, 'profil');
+                }
+                $error = $exception->getMessage();
             }
-            $success = 'Pengaturan berhasil disimpan.';
         }
     }
 }
 
 $settings = settings($pdo);
+$documentation = $pdo->query('SELECT id, judul, keterangan, foto FROM galeri ORDER BY created_at DESC, id DESC LIMIT 6')->fetchAll();
 require __DIR__ . '/../partials/header.php';
 ?>
 <main class="admin-shell">
@@ -70,8 +112,55 @@ require __DIR__ . '/../partials/header.php';
     <?php if ($error): ?><div class="alert alert-danger"><?= e($error) ?></div><?php endif; ?>
     <div class="content-box mb-4">
       <p class="text-secondary">Lengkapi hanya informasi resmi yang telah disetujui. Nilai kosong akan ditampilkan sebagai TODO dan tidak dibuatkan secara otomatis.</p>
-      <form method="post">
+      <form method="post" enctype="multipart/form-data">
         <?= csrf_field() ?>
+        <h2 class="h5 fw-bold">Profil Organisasi &amp; Visi Misi</h2>
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label" for="profil_foto">Foto profil organisasi (JPG, PNG, atau WebP; maks. 3 MB)</label>
+            <input id="profil_foto" type="file" class="form-control" name="profil_foto" accept="image/jpeg,image/png,image/webp">
+            <?php if (!empty($settings['profil_foto']) && local_asset_exists((string) $settings['profil_foto'])): ?>
+              <img src="<?= e(base_url($settings['profil_foto'])) ?>" alt="Foto profil organisasi saat ini" class="mt-2" style="width:100%;max-width:320px;height:180px;object-fit:cover;border-radius:12px">
+              <small class="d-block text-secondary">Kosongkan jika ingin memakai foto yang sekarang.</small>
+            <?php elseif (!empty($settings['profil_foto'])): ?>
+              <div class="alert alert-warning mt-2 mb-0 py-2">File foto profil tidak ditemukan. Unggah ulang foto untuk memperbaikinya.</div>
+            <?php endif; ?>
+          </div>
+          <div class="col-md-6"><label class="form-label" for="profil_kicker">Label profil</label><input id="profil_kicker" class="form-control" name="profil_kicker" value="<?= e($settings['profil_kicker'] ?? '') ?>"></div>
+          <div class="col-12"><label class="form-label" for="profil_deskripsi">Deskripsi utama profil organisasi</label><textarea id="profil_deskripsi" class="form-control" name="profil_deskripsi" rows="3"><?= e($settings['profil_deskripsi'] ?? '') ?></textarea></div>
+          <div class="col-12"><label class="form-label" for="profil_detail">Deskripsi tambahan</label><textarea id="profil_detail" class="form-control" name="profil_detail" rows="3"><?= e($settings['profil_detail'] ?? '') ?></textarea></div>
+          <div class="col-md-6"><label class="form-label" for="visi_organisasi">Visi</label><textarea id="visi_organisasi" class="form-control" name="visi_organisasi" rows="3"><?= e($settings['visi_organisasi'] ?? '') ?></textarea></div>
+          <div class="col-md-6"><label class="form-label" for="misi_organisasi">Misi (satu poin per baris)</label><textarea id="misi_organisasi" class="form-control" name="misi_organisasi" rows="5"><?= e($settings['misi_organisasi'] ?? '') ?></textarea></div>
+        </div>
+        <div class="profile-documentation-panel mb-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+            <div>
+              <h3 class="h6 fw-bold mb-1">Dokumentasi Kegiatan Organisasi</h3>
+              <p class="text-secondary small mb-0">Foto ini juga tampil di bagian Dokumentasi pada halaman Profil Organisasi.</p>
+            </div>
+            <a class="btn btn-sm btn-outline-success" href="<?= e(base_url('admin/dokumentasi/')) ?>"><i class="bi bi-images me-1" aria-hidden="true"></i>Kelola Dokumentasi</a>
+          </div>
+          <?php if ($documentation): ?>
+            <div class="profile-documentation-list">
+              <?php foreach ($documentation as $photo): ?>
+                <a class="profile-documentation-item" href="<?= e(base_url('admin/dokumentasi/?edit=' . (string) $photo['id'])) ?>">
+                  <?php if (local_asset_exists((string) $photo['foto'])): ?>
+                    <img src="<?= e(base_url($photo['foto'])) ?>" alt="" loading="lazy">
+                  <?php else: ?>
+                    <span class="profile-documentation-placeholder"><i class="bi bi-image" aria-hidden="true"></i></span>
+                  <?php endif; ?>
+                  <span class="profile-documentation-copy">
+                    <strong><?= e($photo['judul']) ?></strong>
+                    <small><?= e($photo['keterangan'] ?: 'Belum ada deskripsi.') ?></small>
+                  </span>
+                  <i class="bi bi-pencil profile-documentation-edit" aria-hidden="true"></i>
+                </a>
+              <?php endforeach; ?>
+            </div>
+          <?php else: ?>
+            <p class="text-secondary small mb-0">Belum ada foto. Tambahkan dokumentasi untuk ditampilkan di halaman Profil Organisasi.</p>
+          <?php endif; ?>
+        </div>
         <h2 class="h5 fw-bold">Identitas &amp; Kontak</h2>
         <div class="row g-3 mb-4">
           <div class="col-md-6"><label class="form-label" for="nama_organisasi">Nama organisasi</label><input id="nama_organisasi" class="form-control" name="nama_organisasi" value="<?= e($settings['nama_organisasi'] ?? '') ?>" required></div>

@@ -155,6 +155,7 @@ require __DIR__ . '/../partials/header.php';
           <div class="col-md-8">
             <label class="form-label" for="pengurus-foto">Foto (JPG, PNG, atau WebP; maks. 3 MB)</label>
             <input id="pengurus-foto" type="file" class="form-control" name="foto" accept="image/jpeg,image/png,image/webp">
+            <small class="form-text">Foto pengurus kategori Penasehat akan tampil di bagian Penasehat pada halaman Struktur Kepengurusan.</small>
             <?php if (!empty($edit['foto']) && local_asset_exists((string) $edit['foto'])): ?>
               <img src="<?= e(base_url($edit['foto'])) ?>" alt="Foto <?= e($edit['nama']) ?>" class="mt-2" style="width:76px;height:76px;object-fit:cover;border-radius:50%">
               <small class="d-block text-secondary">Kosongkan jika ingin memakai foto yang sekarang.</small>

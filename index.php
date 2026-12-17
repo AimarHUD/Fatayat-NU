@@ -11,7 +11,7 @@ $pageDescription = 'Informasi organisasi, berita, agenda, kegiatan, dan program 
 $news = $pdo->query("SELECT b.*, k.nama kategori FROM berita b LEFT JOIN kategori_berita k ON k.id=b.kategori_id WHERE b.status='publikasi' ORDER BY b.created_at DESC LIMIT 3")->fetchAll();
 $databaseGallery = $pdo->query('SELECT * FROM galeri ORDER BY created_at DESC, id DESC LIMIT 9')->fetchAll();
 $gallery = $databaseGallery;
-$partners = $pdo->query('SELECT * FROM mitra ORDER BY created_at DESC LIMIT 8')->fetchAll();
+$partners = $pdo->query('SELECT * FROM mitra WHERE aktif = 1 ORDER BY urutan, id LIMIT 8')->fetchAll();
 $agendaColumns = $pdo->query('SHOW COLUMNS FROM agenda')->fetchAll(PDO::FETCH_COLUMN);
 $usesCurrentAgendaSchema = in_array('tanggal', $agendaColumns, true) && in_array('jam_mulai', $agendaColumns, true);
 $usesLegacyAgendaSchema = in_array('tanggal_mulai', $agendaColumns, true) && in_array('status', $agendaColumns, true);
@@ -368,10 +368,16 @@ require __DIR__ . '/includes/navbar.php';
       <?php else: ?>
         <div class="row g-3">
           <?php foreach ($partners as $partner): ?>
-            <div class="col-6 col-md-3"><article class="partner-card">
-              <div class="partner-logo"><?php if ($partner['logo']): ?><img src="<?= e(base_url($partner['logo'])) ?>" alt="<?= e($partner['nama']) ?>" width="240" height="120" loading="lazy"><?php else: ?><span><?= e($partner['nama']) ?></span><?php endif; ?></div>
+            <?php
+            $partnerSlug = trim((string) ($partner['slug'] ?? ''));
+            $partnerUrl = $partnerSlug !== ''
+                ? base_url('mitra-detail.php?slug=' . rawurlencode($partnerSlug))
+                : base_url('kemitraan.php');
+            ?>
+            <div class="col-6 col-md-3"><a class="partner-card partner-card-link" href="<?= e($partnerUrl) ?>" aria-label="Lihat profil mitra <?= e($partner['nama']) ?>">
+              <div class="partner-logo"><?php if ($partner['logo']): ?><img src="<?= e(base_url($partner['logo'])) ?>" alt="" width="240" height="120" loading="lazy"><?php else: ?><span><?= e($partner['nama']) ?></span><?php endif; ?></div>
               <h3><?= e($partner['nama']) ?></h3>
-            </article></div>
+            </a></div>
           <?php endforeach; ?>
         </div>
       <?php endif; ?>

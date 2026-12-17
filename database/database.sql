@@ -323,6 +323,16 @@ CREATE TABLE pengaturan_website (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
+CREATE TABLE musik_latar (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  judul VARCHAR(180) NOT NULL,
+  file_path VARCHAR(255) NOT NULL UNIQUE,
+  urutan SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_musik_latar_urutan (urutan, id)
+) ENGINE=InnoDB;
+
 INSERT INTO users (username, email, password, nama_lengkap) VALUES
 ('admin', 'admin@fatayat-tangerang.or.id', '$2y$10$nfYXMDQfFIFkXUFQS1.df.pFnSdn7YT1Y.eXEsntWIgdpIit4b7ZG', 'Administrator');
 
@@ -352,6 +362,9 @@ INSERT INTO pengaturan_website (setting_key, setting_value) VALUES
 ('statistik_anggota', ''),
 ('statistik_kegiatan', ''),
 ('tentang_singkat', 'Fatayat Nahdlatul Ulama PC Kota Tangerang berkomitmen melayani, memberdayakan, dan mendampingi perempuan muda melalui pengkaderan, pendidikan, sosial, ekonomi, dan kemitraan.');
+
+INSERT INTO musik_latar (judul, file_path, urutan) VALUES
+('Mars Fatayat NU', 'uploads/music/a31d801d81ad78846df9a598.mp4', 0);
 
 INSERT INTO berita (kategori_id, judul, slug, ringkasan, isi, penulis, status) VALUES
 (1, 'Fatayat NU Kota Tangerang Melaksanakan Penguatan Kader', 'fatayat-nu-kota-tangerang-melaksanakan-penguatan-kader',

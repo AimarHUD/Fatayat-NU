@@ -160,6 +160,59 @@ function upload_image(array $file, string $folder): ?string
     return 'uploads/' . trim($folder, '/') . '/' . $filename;
 }
 
+function upload_music_file(array $file): ?string
+{
+    $error = (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE);
+    if ($error === UPLOAD_ERR_NO_FILE) {
+        return null;
+    }
+    if ($error !== UPLOAD_ERR_OK) {
+        $uploadErrors = [
+            UPLOAD_ERR_INI_SIZE => 'Ukuran file musik melampaui batas upload server.',
+            UPLOAD_ERR_FORM_SIZE => 'Ukuran file musik melampaui batas formulir.',
+            UPLOAD_ERR_PARTIAL => 'File musik hanya terunggah sebagian. Silakan coba kembali.',
+            UPLOAD_ERR_NO_TMP_DIR => 'Folder sementara untuk upload tidak tersedia.',
+            UPLOAD_ERR_CANT_WRITE => 'Server gagal menulis file musik ke penyimpanan.',
+            UPLOAD_ERR_EXTENSION => 'Upload musik dihentikan oleh konfigurasi server.',
+        ];
+        throw new RuntimeException($uploadErrors[$error] ?? 'Upload musik gagal (kode ' . $error . ').');
+    }
+    if (($file['size'] ?? 0) > 50 * 1024 * 1024) {
+        throw new RuntimeException('Ukuran file musik maksimal 50 MB.');
+    }
+
+    $extension = strtolower(pathinfo((string) ($file['name'] ?? ''), PATHINFO_EXTENSION));
+    $allowed = [
+        'mp3' => ['audio/mpeg', 'audio/mp3'],
+        'm4a' => ['audio/mp4', 'audio/x-m4a', 'video/mp4'],
+        'mp4' => ['audio/mp4', 'video/mp4'],
+        'ogg' => ['audio/ogg', 'application/ogg'],
+        'oga' => ['audio/ogg', 'application/ogg'],
+        'wav' => ['audio/wav', 'audio/x-wav', 'audio/vnd.wave'],
+        'webm' => ['audio/webm', 'video/webm'],
+    ];
+    if (!isset($allowed[$extension])) {
+        throw new RuntimeException('Format musik harus MP3, M4A, MP4, OGG, WAV, atau WebM.');
+    }
+
+    $fileInfo = new finfo(FILEINFO_MIME_TYPE);
+    $mime = $fileInfo->file((string) ($file['tmp_name'] ?? ''));
+    if (!is_string($mime) || !in_array($mime, $allowed[$extension], true)) {
+        throw new RuntimeException('Isi file tidak cocok dengan format musik yang dipilih.');
+    }
+
+    $directory = dirname(__DIR__) . '/uploads/music/';
+    if (!is_dir($directory) && !mkdir($directory, 0775, true) && !is_dir($directory)) {
+        throw new RuntimeException('Folder penyimpanan musik tidak dapat dibuat.');
+    }
+    $filename = bin2hex(random_bytes(12)) . '.' . $extension;
+    if (!move_uploaded_file((string) $file['tmp_name'], $directory . $filename)) {
+        throw new RuntimeException('Gagal menyimpan file musik.');
+    }
+
+    return 'uploads/music/' . $filename;
+}
+
 function delete_uploaded_image(?string $path, string $folder): bool
 {
     $normalized = str_replace('\\', '/', (string) $path);
@@ -180,5 +233,17 @@ function delete_uploaded_image(?string $path, string $folder): bool
 
     $filePath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR
         . str_replace('/', DIRECTORY_SEPARATOR, $folder) . DIRECTORY_SEPARATOR . $filename;
+    return !is_file($filePath) || unlink($filePath);
+}
+
+function delete_uploaded_music(?string $path): bool
+{
+    $normalized = str_replace('\\', '/', (string) $path);
+    if (!preg_match('#\Auploads/music/([A-Za-z0-9][A-Za-z0-9._-]*)\z#', $normalized, $matches)) {
+        return true;
+    }
+
+    $filePath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR
+        . 'music' . DIRECTORY_SEPARATOR . $matches[1];
     return !is_file($filePath) || unlink($filePath);
 }

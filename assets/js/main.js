@@ -20,6 +20,130 @@ document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo({top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth'});
   });
 
+  const playlistElement = document.getElementById('backgroundMusicPlaylist');
+  const backgroundAudio = document.getElementById('siteBackgroundAudio');
+  const backgroundVideo = document.getElementById('siteBackgroundVideo');
+  const musicToggle = document.querySelector('[data-bgm-toggle]');
+  const musicMute = document.querySelector('[data-bgm-mute]');
+  const musicVolume = document.querySelector('[data-bgm-volume]');
+  const musicStatus = document.querySelector('[data-bgm-status]');
+  const musicPrevious = document.querySelector('[data-bgm-previous]');
+  const musicNext = document.querySelector('[data-bgm-next]');
+  const musicRepeat = document.querySelector('[data-bgm-repeat]');
+  const musicTitle = document.querySelector('[data-bgm-title]');
+  if (playlistElement && backgroundAudio && backgroundVideo && musicToggle && musicMute && musicVolume && musicPrevious && musicNext && musicRepeat && musicTitle) {
+    const playlist = JSON.parse(playlistElement.textContent);
+    let currentIndex = 0;
+    let currentMedia = null;
+    let repeatPlaylist = true;
+    let muted = false;
+    let volume = Number(musicVolume.value) / 100;
+
+    const setMediaVolume = () => {
+      [backgroundAudio, backgroundVideo].forEach(media => {
+        media.volume = volume;
+        media.muted = muted;
+      });
+    };
+    const syncMusicControls = () => {
+      const playing = currentMedia !== null && !currentMedia.paused;
+      musicToggle.setAttribute('aria-label', playing ? 'Jeda musik latar' : 'Putar musik latar');
+      musicToggle.innerHTML = `<i class="bi ${playing ? 'bi-pause-fill' : 'bi-play-fill'}" aria-hidden="true"></i>`;
+      musicMute.setAttribute('aria-pressed', String(muted || volume === 0));
+      musicMute.setAttribute('aria-label', muted || volume === 0 ? 'Nyalakan suara musik' : 'Bisukan musik');
+      musicMute.innerHTML = `<i class="bi ${muted || volume === 0 ? 'bi-volume-mute-fill' : 'bi-volume-up-fill'}" aria-hidden="true"></i>`;
+      musicRepeat.setAttribute('aria-pressed', String(repeatPlaylist));
+    };
+
+    const loadTrack = index => {
+      backgroundAudio.pause();
+      backgroundVideo.pause();
+      backgroundAudio.removeAttribute('src');
+      backgroundVideo.removeAttribute('src');
+      backgroundAudio.load();
+      backgroundVideo.load();
+      currentIndex = index;
+      const track = playlist[currentIndex];
+      currentMedia = track.video ? backgroundVideo : backgroundAudio;
+      musicTitle.textContent = track.title;
+      currentMedia.src = track.url;
+      currentMedia.load();
+      setMediaVolume();
+      syncMusicControls();
+    };
+    const playCurrentTrack = () => {
+      if (currentMedia === null) loadTrack(currentIndex);
+      const playback = currentMedia.play();
+      if (playback && typeof playback.catch === 'function') {
+        playback.catch(() => {
+          if (musicStatus) musicStatus.textContent = 'Musik tidak dapat diputar. Periksa format dan file musik.';
+          syncMusicControls();
+        });
+      }
+    };
+    const moveTrack = direction => {
+      let nextIndex = currentIndex + direction;
+      if (nextIndex < 0 || nextIndex >= playlist.length) {
+        if (!repeatPlaylist) {
+          if (direction > 0 && currentMedia) {
+            currentMedia.pause();
+            currentMedia.currentTime = 0;
+          }
+          syncMusicControls();
+          return;
+        }
+        nextIndex = direction > 0 ? 0 : playlist.length - 1;
+      }
+      loadTrack(nextIndex);
+      playCurrentTrack();
+    };
+
+    [backgroundAudio, backgroundVideo].forEach(media => {
+      media.addEventListener('ended', () => {
+        if (media === currentMedia) moveTrack(1);
+      });
+      media.addEventListener('play', () => {
+        if (media === currentMedia && musicStatus) musicStatus.textContent = 'Musik latar diputar.';
+        syncMusicControls();
+      });
+      media.addEventListener('pause', syncMusicControls);
+      media.addEventListener('error', () => {
+        if (media === currentMedia && musicStatus) musicStatus.textContent = 'File musik tidak dapat dimuat atau formatnya tidak didukung.';
+      });
+    });
+    musicToggle.addEventListener('click', () => {
+      if (currentMedia && !currentMedia.paused) currentMedia.pause();
+      else playCurrentTrack();
+    });
+    musicPrevious.addEventListener('click', () => moveTrack(-1));
+    musicNext.addEventListener('click', () => moveTrack(1));
+    musicRepeat.addEventListener('click', () => {
+      repeatPlaylist = !repeatPlaylist;
+      syncMusicControls();
+    });
+    musicMute.addEventListener('click', () => {
+      if (muted || volume === 0) {
+        if (volume === 0) {
+          volume = 0.2;
+          musicVolume.value = '20';
+        }
+        muted = false;
+      } else {
+        muted = true;
+      }
+      setMediaVolume();
+      syncMusicControls();
+    });
+    musicVolume.addEventListener('input', () => {
+      volume = Number(musicVolume.value) / 100;
+      muted = volume === 0;
+      setMediaVolume();
+      syncMusicControls();
+    });
+    setMediaVolume();
+    syncMusicControls();
+  }
+
   document.querySelectorAll('.navbar-nav .nav-link, .navbar-nav .dropdown-item').forEach(link => {
     const url = new URL(link.href, window.location.href);
     if (url.pathname === window.location.pathname && url.search === window.location.search && url.hash === window.location.hash) {
